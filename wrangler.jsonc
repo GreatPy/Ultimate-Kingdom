@@ -1,0 +1,6 @@
+{
+  // Mise en ligne sur Cloudflare (Workers, fichiers statiques uniquement)
+  "name": "ultimate-kingdom",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}
