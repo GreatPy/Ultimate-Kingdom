@@ -1066,7 +1066,7 @@ function renderAppendix() {
     ["Paiement des mercenaires", MERC_ICON, "1 ressource par mercenaire gardé ; les autres sont défaussés."],
     ["Stock", byId.ferme.src, `Chacun garde au plus ${HARVEST} ressource, + ${FARM} par ferme, et perd le reste.`],
     ["Bénédiction", FAVOR_ICON, "Le joueur dont la couleur porte le pion gagne les PV de sa case. Le pion reste en place."],
-    ["Fin de partie", PV_ICON, `La partie s'arrête si un joueur a 3 palais opérationnels (victoire par palais) ou au moins ${WIN_PV} PV (victoire par PV). Sinon, la Faveur va au joueur qui a le moins de PV ; à égalité, elle change de main.`],
+    ["Fin de partie", PV_ICON, `La partie s'arrête si un joueur a 3 palais opérationnels (victoire par palais) ou au moins ${WIN_PV} PV (victoire par PV). Sinon, la Faveur passe à l'autre joueur.`],
   ];
   const round = `<section><h2>Structure d'une manche</h2><ol class="ap-steps">`
     + steps.map(([t, ico, txt], i) => `<li class="ap-row"><span class="num">${i + 1}</span><div><b>${t}</b><br>${txt}</div><img class="ico" src="${ico}" alt=""></li>`).join("")
@@ -1084,7 +1084,7 @@ function renderAppendix() {
     + `<section><h2>Tuiles d'action</h2><div class="ap-list">` + ACTIONS.map(a => `<div class="ap-row"><div class="tile">${tileHtml(a)}</div><div><b>${a.label}</b> ${RES_HTML(1)} par action<br>${what[a.id]}`
       + `<br><small>${a.id === "mercenaire" ? "1 action par tour au plus" : `Actions par tour : 1 + ${byId[a.building].label.toLowerCase()}s opérationnel${a.building === "tour" || a.building === "caserne" ? "le" : ""}s`}</small></div></div>`).join("") + `</div></section>`
     + `<section><h2>Piste de bénédiction</h2><div class="ap-row"><img class="big" src="${FAVOR_ICON}" alt=""><div>Bénédiction, en fin de manche : le joueur dont la couleur porte le pion gagne 1 PV sur les cases 2 à 4, 2 PV sur les cases 5 et 6, 3 PV sur la case 7.<br>Le pion reste à sa place d'une manche à l'autre.</div></div></section>`
-    + `<section><h2>Faveur</h2><div class="ap-row"><div>Le joueur qui a la Faveur commence la manche. En fin de manche, elle va au joueur qui a le moins de PV ; en cas d'égalité, elle change de main.</div></div></section>`
+    + `<section><h2>Faveur</h2><div class="ap-row"><div>Le joueur qui a la Faveur commence la manche. Elle passe à l'autre joueur à chaque manche.</div></div></section>`
     + `<section><h2>Bâtiments</h2><div class="ap-list">`
       + `<div class="ap-row"><img class="big" src="${byId.ferme.src}" alt=""><div><b>Ferme</b><br>Revenu et stock max : +${FARM} ressources par ferme, en plus de la ressource de base.</div></div>`
       + `<div class="ap-row"><img class="big" src="${byId.palais.src}" alt=""><div><b>Palais</b> +${PALACE_PV} PV<br>Un palais par lot complet (1 ferme, 1 village, 1 tour, 1 caserne, 1 temple). En avoir 3 opérationnels en fin de manche fait gagner la partie.</div></div>`
@@ -2418,7 +2418,7 @@ function slideFrom(el, from, ms = 450) {
 
 // ===== Fin de partie =====
 // Victoire immédiate : capture du château ou d'un palais adverse (siège gagné).
-// En fin de manche : 3 palais opérationnels, puis 20 PV (le plus de PV gagne, puis le plus de territoires, puis la Faveur).
+// En fin de manche : 3 palais opérationnels, puis 20 PV (le plus de PV gagne, puis le plus de territoires, puis le plus de ressources en stock, puis la Faveur).
 function territories() { const n = { blue: 0, red: 0 }; cells.forEach(c => { const k = controller(c); if (k) n[k]++; }); return n; }
 // Contrôle d'une case : unité et/ou bâtiment d'une même couleur ; les deux couleurs, ou case vide = personne
 function controller(c) {
@@ -2430,6 +2430,7 @@ function rankWinner(intro) {
   const n = territories();
   if (pv.blue !== pv.red) return declareWinner(pv.blue > pv.red ? "blue" : "red", intro);
   if (n.blue !== n.red) return declareWinner(n.blue > n.red ? "blue" : "red", `${intro} Égalité départagée par les territoires contrôlés (bleu ${n.blue}, rouge ${n.red}).`);
+  if (resources.blue !== resources.red) return declareWinner(resources.blue > resources.red ? "blue" : "red", `${intro} Égalité départagée par les ressources en stock (bleu ${resources.blue}, rouge ${resources.red}).`);
   declareWinner(game.favor, `${intro} Égalité parfaite : le joueur qui a la Faveur l'emporte.`);
 }
 function declareWinner(camp, reason) {
@@ -2569,15 +2570,15 @@ function endRound() {
   if (pv.blue >= WIN_PV || pv.red >= WIN_PV) { rankWinner(`Victoire par PV : objectif de ${WIN_PV} PV atteint en fin de manche.`); return; }
   deselect(); renderHand(); showRoundEnd();
 }
-// La Faveur (premier joueur de la manche suivante) va au joueur qui a le moins de PV ; à égalité, elle change de main
-const nextFavor = () => pv.blue === pv.red ? other(game.favor) : pv.blue < pv.red ? "blue" : "red";
+// La Faveur (premier joueur de la manche suivante) passe à l'autre joueur à chaque manche
+const nextFavor = () => other(game.favor);
 function showRoundEnd() {
   const overlay = document.getElementById("round-end"), box = overlay.querySelector(".box"), f = nextFavor(), rep = game.report;
   const dot = k => `<span class="dot${k === "red" ? " red" : ""}"></span>`;
   box.innerHTML = `<h2 id="round-end-title"><img src="${PHASES.end[1]}" alt="">Fin de la manche ${game.round}</h2><ul>`
     + ["red", "blue"].map(k => `<li>${dot(k)}<span class="v">${pv[k]}<img class="ico" src="${PV_ICON}" alt="PV"></span><span class="v">${resources[k]}<img class="ico" src="${RESOURCE_ICON}" alt="ressources"></span>${rep.lost[k] ? `<small>${plural(rep.lost[k], "ressource")} perdue${rep.lost[k] > 1 ? "s" : ""}</small>` : ""}</li>`).join("")
     + `<li><span class="step"><img class="ico" src="${FAVOR_ICON}" alt="">Bénédiction</span>${rep.bless ? `${dot(rep.bless.camp)}<span class="step">+${rep.bless.pv}<img class="ico" src="${PV_ICON}" alt="PV"></span>` : `<small>aucun PV cette manche</small>`}</li>`
-    + `<li class="ini"><span class="step">Faveur</span>${dot(f)}<small>${pv.blue === pv.red ? "égalité de PV : elle change de main" : "le moins de PV"}, commence</small></li>`
+    + `<li class="ini"><span class="step">Faveur</span>${dot(f)}<small>change de main, commence</small></li>`
     + `</ul>` + (foeTurn() ? `<div>En attente du joueur ${campName(f)}, qui lance la manche ${game.round + 1}…</div>` : `<button class="next" type="button">Manche ${game.round + 1}</button>`);
   box.querySelector(".next")?.addEventListener("click", () => { overlay.classList.remove("show"); game.round++; game.favor = f; startRound(); });
   overlay.onclick = e => e.stopPropagation();
