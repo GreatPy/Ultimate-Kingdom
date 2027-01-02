@@ -191,15 +191,11 @@
   .turn-btns { position:fixed; left:calc(var(--bar) + 2vmin); top:calc(var(--hdr) + var(--top-h) + 2vmin + 48px + 10px); z-index:965; display:none; align-items:center; gap:10px; }
   /* --guide-h : barre de guide, au-dessus du zoom (modes jeu et test) */
   body:is(.mode-jeu, .mode-test) { --guide-h:54px; }
-  body.mode-jeu { --phase-h:36px; }   /* bandeau de phase, sous les scores (mode jeu) */
+  body.mode-jeu { --phase-h:44px; }   /* bandeau de phase, sous les scores (mode jeu) */
   .mode-jeu .turn-btns { display:flex; }
   .pass-btn { display:flex; align-items:center; justify-content:center;
               width:56px; height:56px; padding:0; border:2px solid #000; border-radius:50%; background:#3fae4f; cursor:pointer;
               box-shadow:0 2px 6px rgba(0,0,0,.4); transition:filter .12s; }
-  .round-msg { position:fixed; left:50%; top:50%; transform:translate(-50%, -50%); z-index:965; display:none; align-items:center; gap:10px;
-               padding:10px 16px; border:2px solid #000; border-radius:8px; background:#efe6cf; color:#000; font:600 16px/1.3 system-ui, sans-serif;
-               box-shadow:0 2px 10px rgba(0,0,0,.5); max-width:520px; text-align:center; }
-  .round-msg.show { display:flex; }
   .victory { position:fixed; inset:0; z-index:980; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); }
   .victory.show { display:flex; }
   .victory .box { display:flex; flex-direction:column; align-items:center; gap:12px; padding:22px 28px; border:3px solid #000; border-radius:10px;
@@ -208,7 +204,6 @@
   .victory h2 { margin:0; font-size:28px; }
   .victory img { width:40px; height:40px; }
   .victory .bp-btn { padding:8px 14px; border:2px solid #000; border-radius:8px; background:#fff; color:#000; font:600 16px/1 system-ui, sans-serif; cursor:pointer; }
-  .round-msg img { width:28px; height:28px; display:block; flex:none; }
   .round-end { position:fixed; inset:0; z-index:970; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); }
   .round-end.show { display:flex; }
   .round-end .box { display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:16px 20px; border:3px solid #000; border-radius:10px;
@@ -224,9 +219,9 @@
   .round-end .v { display:inline-flex; align-items:center; gap:6px; }
   .round-end .dot { width:20px; height:20px; border:2px solid #000; border-radius:50%; background:#a9d6f5; flex:none; display:inline-block; }
   .round-end .dot.red { background:#f5b0b0; }
-  :is(.round-end, .round-msg) .next { align-self:center; margin-top:4px; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:2px solid #000; border-radius:8px;
+  .round-end .next { align-self:center; margin-top:4px; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border:2px solid #000; border-radius:8px;
                      background:#3fae4f; color:#fff; font:700 18px/1 system-ui, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.4); }
-  :is(.round-end, .round-msg) .next:hover { filter:brightness(1.1); }
+  .round-end .next:hover { filter:brightness(1.1); }
   .confirm-pass { position:fixed; inset:0; z-index:975; display:none; align-items:center; justify-content:center; background:rgba(0,0,0,.45); }
   .confirm-pass.show { display:flex; }
   .confirm-pass .box { display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px 26px; border:3px solid #000; border-radius:10px;
@@ -402,10 +397,6 @@
   .bid small { font-weight:500; font-style:italic; }
   .rcb { display:flex !important; align-items:center; justify-content:center; gap:4px; }
   .rcb img { width:26px; height:26px; }
-  .round-msg { max-width:none; white-space:nowrap; }
-  .round-msg .phase-ico { width:36px; height:36px; }
-  .round-msg .hv { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border:2px solid #000; border-radius:999px; background:#a9d6f5; font-weight:800; }
-  .round-msg .hv.red { background:#f5b0b0; }
   .round-end li.ini small { font:500 14px/1.2 system-ui, sans-serif; }
   .round-end li .v { min-width:70px; justify-content:flex-end; }
   .victory .btns { display:flex; gap:10px; }
@@ -436,13 +427,30 @@
   .ap-slots .pslot .lab:empty { visibility:hidden; }   /* emplacement sans gain ni coût : rien d'affiché, la hauteur est gardée */
   .pslot .lab .disc { width:22px; height:22px; margin-left:6px; flex:none; }
   :is(.hand, .ap-slots) .pslot .lab .disc { width:20px; height:20px; margin-left:2px; }
-  /* Fin de tour : bouton « Joueur suivant », à la couleur du joueur qui va jouer */
-  .next-btn { position:fixed; left:calc(var(--bar) + 2vmin); top:calc(var(--hdr) + var(--top-h) + 2vmin); z-index:965; display:flex; align-items:center; gap:10px; height:48px; padding:0 16px; border:2px solid #000; border-radius:8px;
-              background:#a9d6f5; color:#000; font:700 17px/1 system-ui, sans-serif; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.4); animation:soft-pulse 1.4s ease-in-out infinite; }
-  .next-btn.red { background:#f5b0b0; }
-  .next-btn[hidden] { display:none; }
-  .next-btn:hover { filter:brightness(1.08); animation:none; }
-  @media (prefers-reduced-motion:reduce) { .next-btn { animation:none; } }
+  /* Fin de tour : bouton « Joueur suivant », à la place du bouton valider, à la couleur du joueur qui va jouer */
+  .pass-btn.next-btn { background:#a9d6f5; animation:soft-pulse 1.4s ease-in-out infinite; }
+  .pass-btn.next-btn.red { background:#f5b0b0; }
+  .pass-btn.next-btn[hidden], #btn-pass:has(+ .next-btn:not([hidden])) { display:none; }
+  .next-btn svg path, .next-btn svg circle { fill:#fff; stroke:#000; stroke-width:3.5; }
+  @media (prefers-reduced-motion:reduce) { .pass-btn.next-btn { animation:none; } }
+  /* Production : revenu de chaque joueur, à cliquer pour le recevoir, dans le bandeau de phase, aux deux extrémités (le titre reste centré) */
+  .gain-btn { zoom:.9; position:absolute; left:12px; top:50%; translate:0 -50%; display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 10px; border:2px solid #000; border-radius:999px; background:#a9d6f5; color:#000; font:800 17px/1 system-ui, sans-serif; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  .gain-btn.red { left:auto; right:12px; background:#f5b0b0; }
+  .gain-btn[hidden] { display:none; }
+  .phasebar .gain-btn img { width:18px; height:18px; display:block; }
+  .gain-btn:not(:disabled) { animation:soft-pulse 1.4s ease-in-out infinite; }
+  .gain-btn:hover:not(:disabled) { filter:brightness(1.08); }
+  .gain-btn:disabled { cursor:default; box-shadow:none; }
+  .gain-btn.got { opacity:.4; }
+  @media (prefers-reduced-motion:reduce) { .gain-btn:not(:disabled) { animation:none; } }
+  /* Planification : bouton valider de chaque joueur, à sa couleur, aux mêmes places que les revenus */
+  .ok-btn { position:absolute; left:12px; top:50%; translate:0 -50%; width:27px; height:27px; background:#a9d6f5; animation:soft-pulse 1.4s ease-in-out infinite; }
+  .ok-btn.red { left:auto; right:12px; background:#f5b0b0; }
+  .ok-btn svg { width:22px; height:22px; }
+  .ok-btn[hidden] { display:none; }
+  .ok-btn.got, .ok-btn:disabled { animation:none; filter:none; box-shadow:none; }
+  .ok-btn.got { opacity:.4; }
+  @media (prefers-reduced-motion:reduce) { .ok-btn { animation:none; } }
   /* Tuile retournée : dos de la tuile, jusqu'à la fin de la manche */
   .tile.down { background:repeating-linear-gradient(45deg, #4a4036 0 7px, #5a4e42 7px 14px); cursor:default; }
   .pside.red .tile.down { background:repeating-linear-gradient(45deg, #4a4036 0 7px, #5a4e42 7px 14px); }
@@ -478,7 +486,6 @@
   .round-end li small { font:500 14px/1.2 system-ui, sans-serif; }
   .round-end li .step { display:inline-flex; align-items:center; gap:5px; font-size:17px; }
   .round-end li .step .ico { width:24px; height:24px; }
-  .round-msg { left:calc(50% + (var(--bar) - var(--track-w)) / 2); max-width:calc(100vw - var(--bar) - var(--track-w) - 16px); }
   /* Barre de guide, juste au-dessus du zoom : consigne de l'étape à gauche ; précédent, rétablir, valider à droite. Fond à la couleur du joueur qui agit */
   .cmdbar { display:none; position:fixed; left:var(--bar); right:0; bottom:var(--zoom-h); height:var(--guide-h); z-index:947; align-items:center; gap:12px; padding:0 12px; border-top:2px solid #000; background:#efe6cf; color:#000; }
   .cmdbar.blue { background:#a9d6f5; }
@@ -490,12 +497,13 @@
   .newgame-btn.start { background:#3fae4f; color:#fff; }   /* aucune partie commencée : bouton mis en avant */
   .mode-jeu .newgame-btn { display:block; }
   .cmdbar .turn-btns { order:2; margin-left:auto; gap:8px; flex:none; }   /* boutons alignés à droite */
-  .cmdbar :is(.turn-btns, .bless-btn, .action-hint, .next-btn) { position:relative; left:auto; top:auto; }
+  .cmdbar :is(.turn-btns, .bless-btn, .action-hint) { position:relative; left:auto; top:auto; }
   .cmdbar .action-hint { flex:0 1 auto; min-width:0; padding:0; gap:8px; border:0; background:none; box-shadow:none; white-space:normal; font-size:17px; line-height:1.2; align-items:center; }
   .cmdbar .action-hint:has(> img[hidden]) { left:auto; }
   /* Bandeau de phase : sous les scores, entre la barre latérale et la piste (mode jeu) */
   .phasebar { display:none; position:fixed; left:var(--bar); right:var(--track-w); top:calc(var(--hdr) + var(--top-h)); height:var(--phase-h); z-index:946; align-items:center; justify-content:center; gap:10px; padding:0 12px; border-bottom:2px solid #000; background:#efe6cf; color:#000; font:800 18px/1 system-ui, sans-serif; white-space:nowrap; }
   .mode-jeu .phasebar { display:flex; }
+  .phasebar .ph { display:flex; align-items:center; gap:10px; }
   .phasebar img { width:28px; height:28px; object-fit:contain; }
   .phasebar small { font:600 15px/1 system-ui, sans-serif; }
   .cmdbar .action-hint .txt { padding:0 0 0 4px; min-height:0; }
@@ -507,8 +515,6 @@
   .cmdbar .bless-btn { min-height:40px; padding:4px 12px; margin-left:98px; background:#fff; }   /* l'encadré du décompte est à gauche du bouton */
   .cmdbar .bless-btn:hover:not(:disabled) { background:#fff; filter:brightness(.94); }
   .cmdbar .bless-btn:disabled { background:#cfcac0; border-color:#000; }
-  .cmdbar .next-btn { height:40px; margin-left:auto; flex:none; }
-  .cmdbar .next-btn:not([hidden]) ~ .turn-btns, .cmdbar .turn-btns:has(~ .next-btn:not([hidden])) { margin-left:0; }
   @media (max-width:1200px) { .cmdbar { gap:8px; } .cmdbar .action-hint { font-size:14px; } .cmdbar .action-hint .txt { line-height:1.1; } }
   .cmdbar .pass-btn { width:40px; height:40px; }
   .cmdbar .pass-btn svg { width:32px; height:32px; }
@@ -527,6 +533,7 @@
   .units .force-in { width:calc(var(--k) * 4.8); height:calc(var(--k) * 4.8); font-size:calc(var(--k) * 2.6); }
   .units :is(.mvbox, .rng, .mv) { display:flex; align-items:center; gap:2px; }
   .units .rng { margin-left:auto; }
+  .units .pr { margin-left:auto; } .units .rng + .pr { margin-left:calc(var(--k) * 2.5); }
   .units .fpts { gap:1px; }
   .units .defs { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
   /* Appendice : même diagramme, mêmes dimensions et mêmes marges */
@@ -587,6 +594,9 @@
   .zoombar button { height:28px; min-width:28px; padding:0; border:0; border-radius:6px; background:transparent; color:#000; font:800 20px/1 system-ui, sans-serif; cursor:pointer; }
   .zoombar button:hover { background:rgba(0,0,0,.12); }
   .zoombar .zv { min-width:50px; font-size:14px; font-variant-numeric:tabular-nums; }
+  .spinning :is(.cost-tip, .raze-tip) { visibility:hidden; }   /* bulles : de retour à la fin de la rotation du plateau */
+  .zoombar .rot { display:grid; place-items:center; width:32px; }
+  .zoombar .rot svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
   .zoombar input { flex:1; min-width:0; margin:0; accent-color:#3b2a1e; cursor:pointer; }
   .zoomed .wrap { touch-action:none; user-select:none; -webkit-user-select:none; }
   .zoomed .wrap, .zoomed.mode-jeu .cell polygon { cursor:grab; }
@@ -595,7 +605,7 @@
   .panning .wrap, .panning .cell polygon { cursor:grabbing !important; }
   /* Modales de partie : centrées sur la zone de jeu (entre la barre latérale et la piste, entre l'en-tête et le zoom), pas sur l'écran. Le voile couvre toujours tout l'écran. */
   :is(.round-end, .confirm-pass, .victory) { padding:calc(var(--hdr) + var(--top-h) + var(--phase-h)) var(--track-w) calc(var(--zoom-h) + var(--guide-h)) var(--bar); }
-  :is(.round-msg, .battle-panel) { top:calc(50% + (var(--hdr) + var(--top-h) + var(--phase-h) - var(--zoom-h) - var(--guide-h)) / 2); }
+  .battle-panel { top:calc(50% + (var(--hdr) + var(--top-h) + var(--phase-h) - var(--zoom-h) - var(--guide-h)) / 2); }
   /* Batailles et paiement des mercenaires : panneaux en bas de la barre latérale, pour laisser le plateau visible */
   :is(#battle-panel, #upkeep-panel) { left:14px; right:auto; top:auto; bottom:14px; transform:none; margin:0; width:calc(var(--bar) - 28px); max-width:none; max-height:calc(100vh - var(--hdr) - 30px); overflow-y:auto; z-index:966; gap:10px; padding:12px 14px; }
   :is(#battle-panel, #upkeep-panel) .battle-row:not(.handover) { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:8px 14px; min-height:0; }
@@ -716,7 +726,6 @@
     <ul id="map-list"></ul>
   </div>
 </div>
-<div class="round-msg" id="round-msg" role="status" aria-live="polite"></div>
 <div class="round-end" id="round-end" role="dialog" aria-modal="true" aria-labelledby="round-end-title"><div class="box"></div></div>
 <div class="victory" id="victory" role="alertdialog" aria-label="Fin de partie"></div>
 <div class="confirm-pass" id="confirm-pass" role="alertdialog" aria-modal="true" aria-label="Confirmer la fin du tour"></div>
@@ -728,23 +737,25 @@
 </div>
 <div class="track" id="track" role="img"></div>
 <div class="scorebar" id="scorebar" role="group" aria-label="Ordre de jeu, mercenaires, revenu, ressources et PV des deux joueurs, et conditions de victoire"></div>
-<div class="zoombar" id="zoombar" role="group" aria-label="Zoom du plateau">
+<div class="zoombar" id="zoombar" role="group" aria-label="Zoom et rotation du plateau">
 <button type="button" data-z="-10" title="Réduire le plateau" aria-label="Réduire le plateau">−</button>
 <input type="range" id="zoom" min="50" max="300" step="5" value="100" aria-label="Zoom du plateau" title="Zoom du plateau">
 <button type="button" data-z="10" title="Agrandir le plateau" aria-label="Agrandir le plateau">+</button>
 <button type="button" class="zv" id="zoom-val" title="Revenir à 100 %">100 %</button>
+<button type="button" class="rot" data-rot="-1" title="Pivoter le plateau de 90° vers la gauche" aria-label="Pivoter le plateau de 90° vers la gauche"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+<button type="button" class="rot" data-rot="1" title="Pivoter le plateau de 90° vers la droite" aria-label="Pivoter le plateau de 90° vers la droite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
 </div>
 <div class="bot-step" id="bot-step" role="dialog" aria-label="Tour du bot"></div>
-<div class="phasebar" id="phasebar" role="status" aria-live="polite" aria-label="Phase en cours"></div>
+<div class="phasebar" id="phasebar"><button class="gain-btn" id="gain-blue" type="button" hidden></button><button class="pass-btn ok-btn" id="ok-blue" type="button" hidden><svg viewBox="0 0 48 48"><path class="check-outline" d="M13,25 L21,33 L35,16"/><path class="check-fill" d="M13,25 L21,33 L35,16"/></svg></button><div class="ph" id="phase-name" role="status" aria-live="polite" aria-label="Phase en cours"></div><button class="gain-btn red" id="gain-red" type="button" hidden></button><button class="pass-btn ok-btn red" id="ok-red" type="button" hidden><svg viewBox="0 0 48 48"><path class="check-outline" d="M13,25 L21,33 L35,16"/><path class="check-fill" d="M13,25 L21,33 L35,16"/></svg></button></div>
 <div class="cmdbar" id="cmdbar">
 <div class="turn-btns">
 <button class="pass-btn hist" id="btn-undo" type="button" title="Précédent : annuler la dernière action" aria-label="Précédent" disabled><svg viewBox="0 0 48 48"><path class="check-outline" d="M17,12 L10,19 L17,26 M10,19 H28 A9,9 0 0 1 28,37 H21"/><path class="check-fill" d="M17,12 L10,19 L17,26 M10,19 H28 A9,9 0 0 1 28,37 H21"/></svg></button>
 <button class="pass-btn hist" id="btn-redo" type="button" title="Rétablir l'action annulée" aria-label="Rétablir" disabled><svg viewBox="0 0 48 48"><path class="check-outline" d="M31,12 L38,19 L31,26 M38,19 H20 A9,9 0 0 0 20,37 H27"/><path class="check-fill" d="M31,12 L38,19 L31,26 M38,19 H20 A9,9 0 0 0 20,37 H27"/></svg></button>
 <button class="pass-btn" id="btn-pass" type="button" title="Passer : terminer le tour" aria-label="Passer"><svg viewBox="0 0 48 48"><path class="check-outline" d="M13,25 L21,33 L35,16"/><path class="check-fill" d="M13,25 L21,33 L35,16"/></svg></button>
+<button class="pass-btn next-btn" id="btn-next" type="button" title="Joueur suivant" aria-label="Joueur suivant" hidden><svg viewBox="0 0 48 48"><path d="M8,41 C8,31 15,27 24,27 C33,27 40,31 40,41 Z"/><circle cx="24" cy="15.5" r="8.5"/></svg></button>
 </div>
 <div class="action-hint" id="action-hint" hidden role="status" aria-live="polite"><img alt=""><span class="left" hidden></span><span class="txt"></span></div>
 <button class="bless-btn" id="btn-bless" type="button" hidden></button>
-<button class="next-btn" id="btn-next" type="button" hidden>Joueur suivant</button>
 </div>
 <div class="map-edit" id="map-edit" role="group" aria-label="Création de la carte">
 <p id="map-edit-msg" role="status" aria-live="polite"></p>
@@ -953,9 +964,34 @@ function ringRadius(n) { return n < 2 ? RING_R : Math.max(RING_R, (2 * ITEM_R + 
 
 // Plateau pivoté de 90° : cases à côté plat en haut (flat-top)
 function toPixel(q, r) { return { x: SIZE * 1.5 * q, y: SIZE * sqrt3 * (r + q / 2) }; }
-function corners(cx, cy, s) {
+// Rotation de l'affichage, en quarts de tour horaires (boutons de la barre de zoom) : elle ne change que le dessin du plateau, jamais les coordonnées q, r ni la partie
+let rot = 0;
+// À 2 sur cet écran : plateau couché, bleu à gauche et rouge à droite (HOME_ROT). Pendant la phase Action, chaque joueur retrouve à son tour le sens qu'il a choisi (rotOf) ;
+// à toute autre phase, le plateau revient au sens initial. Contre le bot et en ligne : bleu en bas au départ, puis sens libre.
+const HOME_ROT = 1;
+let rotOf = { blue: HOME_ROT, red: HOME_ROT }, rotStep = null;   // rotStep : dernière étape pour laquelle le sens a été réglé
+function syncRot() {
+  if (mode !== "jeu") { rotStep = null; return; }   // modes carte et test : sens libre
+  if (moving) return;   // réglé à la fin du déplacement
+  const local = !game.bot && !online && game.phase !== "wait", act = local && (game.phase === "actions" || game.phase === "battles") && !game.over;   // les batailles font partie du tour de Déplacement du joueur
+  const step = !local ? "libre" : act ? "actions " + game.turn : game.over ? "fin" : game.phase;
+  if (step === rotStep) return;
+  rotStep = step;
+  const d = ((act ? rotOf[game.turn] : local ? HOME_ROT : 0) - rot + 4) % 4;
+  if (d) rotateBoard(d === 3 ? -1 : d);
+}
+// Rotation demandée par le joueur : gardée en mémoire pour ses prochains tours, seulement pendant la phase Action
+function turnBoard(d) {
+  if (moving) { setTimeout(turnBoard, 100, d); return; }
+  rotateBoard(d);
+  if (rotStep === "actions " + game.turn) rotOf[game.turn] = rot;
+}
+const turn = (x, y, k = rot) => [[x, y], [-y, x], [-x, -y], [y, -x]][(k % 4 + 4) % 4];
+const boardW = () => rot % 2 ? h : w, boardH = () => rot % 2 ? w : h;   // dimensions du plateau tel qu'affiché
+const halfY = () => rot % 2 ? SIZE : SIZE * sqrt3 / 2;   // demi-hauteur d'une case
+function corners(cx, cy, s, k = 0) {
   const pts = [];
-  for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i); pts.push([cx + s * Math.cos(a), cy + s * Math.sin(a)]); }
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 180 * (60 * i + 90 * k); pts.push([cx + s * Math.cos(a), cy + s * Math.sin(a)]); }
   return pts;
 }
 function el(tag, attrs = {}) {
@@ -1034,10 +1070,10 @@ const splitBuilding = () => { const n = ++splitN, tear = "54,0 42,32 58,48 40,72
 const forceIcons = n => `<span class="fpts" role="img" aria-label="Force : ${n}" title="Force : ${n}">${FORCE_HTML(1).repeat(n)}</span>`;   // une icône par point de force, sans chiffre
 const unitRowsHtml = (list = UNIT_TYPES) => list.map(u => `<div class="ur"><div class="unit-circle" title="${u.label}"><img src="${u.src}" alt="${u.label}"></div>${forceIcons(u.force)}`
       + `<span class="mvbox"><span class="mv" title="Déplacement : ${plural(u.move || 1, "territoire")} par action"><b>${u.move || 1}</b><img src="${actionDef("deplacement").src}" alt="déplacement"></span>${u.noForest ? barred(FOREST_HEX_SOLO, "Ne peut pas entrer en forêt") : ""}</span>`
-      + (u.prod ? `<span class="mv pr" title="Récolte : ${plural(u.prod, "ressource")} par manche, ${u.prod + FOREST_YIELD} en forêt, ${u.prod + FARM_YIELD} sur une de ses fermes"><b>${u.prod}</b><img src="${RESOURCE_ICON}" alt="récolte"></span>` : "")
       + (u.soutien ? `<span class="rng" title="Portée : ${u.soutien.range} territoires"><img src="${SOUTIEN_ICON}" alt="portée"><span class="rg"><svg viewBox="-11 -10 22 20" aria-hidden="true"><polygon points="10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66"/></svg><b>${u.soutien.range}</b></span>`
           + (u.soutien.force ? forceIcons(u.soutien.force) + barred(FOREST_HEX_SOLO, "Sans effet dans une bataille en forêt")
             : `<span class="burn" title="Bâtiments adverses à portée neutralisés">${splitBuilding()}</span>`) + `</span>` : `<span></span>`)
+      + (u.prod ? `<span class="mv pr" role="img" aria-label="Récolte : ${u.prod}" title="Récolte : ${plural(u.prod, "ressource")} par manche, ${u.prod + FOREST_YIELD} en forêt, ${u.prod + FARM_YIELD} sur une de ses fermes">${`<img src="${PHASES.income[1]}" alt="">`.repeat(u.prod)}</span>` : "")   // une faucille par ressource récoltée, tout à droite
       + `</div>`).join("");
 // Barre latérale : arbre d'évolution. Recrue en haut ; en dessous, colonne fantassin → cavalier et colonne archer → catapulte
 const unitTreeHtml = () => { const col = (...ids) => `<div>${ids.map(id => unitRowsHtml([unitType(id)])).join('<i class="t-dn"></i>')}</div>`;
@@ -1121,7 +1157,7 @@ function setMode(m) {
   if (m === "jeu") { if (savedGame) resumeGame(); else waitGame(); }   // partie en cours reprise, avec les changements faits sur la carte
   else testCamp = document.getElementById("hdr-camp").dataset.camp;   // en quittant le jeu : la partie est mise de côté
   document.getElementById("battle-panel").classList.toggle("show", m === "jeu" && document.getElementById("battle-panel").classList.contains("show"));
-  if (m !== "jeu") { renderUpkeep(); renderBattle(); ["round-end", "victory", "round-msg", "confirm-pass"].forEach(id => document.getElementById(id).classList.remove("show")); cells.forEach(c => c.el.classList.remove("battle")); renderHand(); }
+  if (m !== "jeu") { renderUpkeep(); renderBattle(); ["round-end", "victory", "confirm-pass"].forEach(id => document.getElementById(id).classList.remove("show")); cells.forEach(c => c.el.classList.remove("battle")); renderHand(); }
   deselect();
   if (typeof fitScroll === "function") fitScroll();   // la hauteur du plateau change avec le plateau joueur
 }
@@ -1254,33 +1290,33 @@ function drawCell(c) {
   queuePulse();                        // et redessine la pulsation (bâtiments / unités masqués)
   c.top.replaceChildren();
   const M = 4; // marge entre l'icône et le contour
+  // Positions décrites plateau droit, puis tournées avec lui (turn) ; les icônes restent droites
   // Bâtiment bleu : bâtiment en bas de la case, unité au-dessus.
   // Bâtiment rouge : inversé, bâtiment en haut, unité en dessous. Marges de 4 px.
   const stack = !!c.building;
   const redStack = stack && c.camp === "red";
   const frameH = ICON + 2*M;
   const halfH = SIZE * sqrt3 / 2;                        // demi-hauteur de la case
-  const frameTop = redStack ? c.y - halfH + 4             // rouge : haut du cadre à 4 px du bord haut
-                            : c.y + halfH - 4 - frameH;   // bleu : bas du cadre à 4 px du bord bas
+  const frameTop = redStack ? -halfH + 4             // rouge : haut du cadre à 4 px du bord haut
+                            : halfH - 4 - frameH;   // bleu : bas du cadre à 4 px du bord bas
   // Taille de l'unité : son cercle tient entre le cadre du bâtiment et le bord haut, avec 4 px de chaque côté
   const UR = (2 * halfH - 4 * 3 - frameH) / 2 * 0.9 - 1;  // réduit de 10 %, puis diamètre −2 px
   const UI = UR * 2 * 2 / 3;                             // icône épée : même proportion qu'avant (20 / 30)
   if (c.building) {
-    const bx = c.x;
-    const by = frameTop + M + ICON/2;   // centre vertical de l'icône
+    const [ox, oy] = turn(0, frameTop + M + ICON/2), bx = c.x + ox, by = c.y + oy;   // centre de l'icône
     c.top.append(el("rect", { class: "building-frame" + (c.camp === "red" ? " red" : ""), x: bx - ICON/2 - M, y: by - ICON/2 - M, width: ICON + 2*M, height: ICON + 2*M, rx: 2, ry: 2 }));
     // Neutralisé par une catapulte adverse : bâtiment fendu en deux, comme lors d'une destruction
     if (c._burn) c.top.append(tornBuilding(c, bx, by));
     else c.top.append(el("image", { class: "building", href: byId[c.building].src,
       x: bx - ICON/2, y: by - ICON/2, width: ICON, height: ICON }));
   }
-  const uy = !stack ? c.y                                    // unités seules : centrées verticalement
+  const uo = !stack ? 0                                    // unités seules : centrées verticalement
            : redStack ? frameTop + frameH + 4 + UR           // rouge : 4 px sous le cadre du bâtiment
            : frameTop - 4 - UR;                              // bleu : 4 px au-dessus du cadre du bâtiment
   const camps = ["blue", "red"].filter(k => c.units[k]);
   // Deux épées adverses : côte à côte (bleue à gauche, rouge à droite), 4 px entre les cercles
   camps.forEach((k, i) => {
-    const ux = camps.length === 2 ? c.x + (i === 0 ? -1 : 1) * (UR + 2) : c.x;
+    const [ox, oy] = turn(camps.length === 2 ? (i === 0 ? -1 : 1) * (UR + 2) : 0, uo), ux = c.x + ox, uy = c.y + oy;
     c.top.append(el("circle", { class: "unit-frame" + (k === "red" ? " red" : ""), "data-camp": k, cx: ux, cy: uy, r: UR }));
     c.top.append(el("image", { class: "unit", "data-camp": k, href: unitSrc(c.units[k]), x: ux - UI/2, y: uy - UI/2, width: UI, height: UI }));
   });
@@ -1609,8 +1645,8 @@ function placeBuilding(c, building, camp) { c.building = building; c.camp = camp
 const unitPos = (c, k) => { const f = c.top.querySelector(`circle.unit-frame[data-camp="${k}"]`); return f ? { x: +f.getAttribute("cx"), y: +f.getAttribute("cy") } : null; };
 // Positions des unités concernées par un déplacement de src vers dst : l'unité qui part, et l'unité adverse éventuelle sur chaque case
 const movePositions = (src, dst, camp) => [[dst, camp, unitPos(src, camp)], [dst, other(camp), unitPos(dst, other(camp))], [src, other(camp), unitPos(src, other(camp))]];
-// Anime (1 seconde) chaque unité de sa position de départ vers sa place actuelle ; arrive() à l'arrivée, done() hold ms après
-function animateUnits(before, front, done, hold = 0, arrive = null) {
+// Anime (ms : 1 seconde par défaut) chaque unité de sa position de départ vers sa place actuelle ; arrive() à l'arrivée, done() hold ms après
+function animateUnits(before, front, done, hold = 0, arrive = null, ms = 1000) {
   contentLayer.appendChild(front.top);   // premier plan : l'épée passe au-dessus du contenu des autres cases
   moving = true; refreshTest();
   const anims = [];
@@ -1623,7 +1659,7 @@ function animateUnits(before, front, done, hold = 0, arrive = null) {
       p.replaceWith(mark); moveLayer.append(p);
       const a = p.animate(
         [{ transform: `translate(${start.x - end.x}px, ${start.y - end.y}px)` }, { transform: "translate(0px, 0px)" }],
-        { duration: 1000, easing: "ease-in-out" });
+        { duration: ms, easing: "ease-in-out" });
       a.finished.finally(() => { if (mark.isConnected) mark.replaceWith(p); else p.remove(); });
       anims.push(a);
     });
@@ -1753,7 +1789,7 @@ function renderMoveCosts() {
   if (!show) return;
   costTip.querySelector(".n").textContent = RULES.deplacement.price(testSource, testCamp, c);
   const m = svg.getScreenCTM(), w = svg.parentElement.getBoundingClientRect();
-  const top = new DOMPoint(c.x, c.y - SIZE * Math.sqrt(3) / 2).matrixTransform(m);   // sommet de l'arête du haut de la case
+  const top = new DOMPoint(c.x, c.y - halfY()).matrixTransform(m);   // sommet de l'arête du haut de la case
   costTip.style.left = top.x - w.left + "px";
   costTip.style.top = top.y - w.top - 2 + "px";   // 2 px au-dessus de l'arête du haut
 }
@@ -1788,10 +1824,11 @@ function hintText() {
     if (settling) return `Tour du ${who} terminé`;
     switch (game.phase) {
       case "wait": return "Lancer une nouvelle partie pour commencer";
-      case "income": return `Manche ${game.round} : chaque joueur reçoit son revenu`;
+      case "income": return `Manche ${game.round} : ` + (!allGot() ? online && (gotIncome(online.me) || online.got === game.round) ? `en attente du joueur ${campName(other(online.me))}` : game.bot || online ? "cliquer sur son revenu pour le recevoir" : "chaque joueur clique sur son revenu"
+        : foeTurn() ? `revenus reçus, en attente du joueur ${campName(other(online.me))}` : "revenus reçus");
       case "end": return `Fin de la manche ${game.round}`;
       case "upkeep": return game.turn === game.bot ? "Le bot paie ses mercenaires" : `Au ${who} de payer ses mercenaires`;
-      case "place": return online ? canArrange(online.me) ? "Ranger ses tuiles, puis valider" : `Tuiles rangées : en attente du joueur ${campName(other(online.me))}` : game.bot ? "Ranger ses tuiles, puis valider" : "Chaque joueur range ses tuiles, puis valider";
+      case "place": return online ? canArrange(online.me) ? "Ranger ses tuiles, puis valider" : `Tuiles rangées : en attente du joueur ${campName(other(online.me))}` : game.bot ? "Ranger ses tuiles, puis valider" : allReady() ? `Tuiles rangées : au joueur ${campName(game.favor)} de commencer` : "Chaque joueur range ses tuiles, puis valide en haut";
       case "battles": {
         if (!b) return "";
         const n = contested().length, t = `Bataille ${b.n} : `;
@@ -1822,8 +1859,9 @@ const LEFT_HTML = src => {
 };
 // Bandeau de phase, sous les scores : icône et nom de la phase en cours, numéro de la manche
 function renderPhaseBar() {
+  syncRot();
   const [name, icon] = game.over ? ["Partie terminée", PV_ICON] : PHASES[game.phase] || { battles: ["Batailles", BATTLE_ICON], upkeep: ["Paiement des mercenaires", MERC_ICON] }[game.phase] || ["Aucune partie en cours"];
-  const html = (icon ? `<img src="${icon}" alt="">` : "") + `<span>${name}</span>` + (game.phase === "wait" ? "" : `<small>Manche ${game.round}</small>`), bar = document.getElementById("phasebar");
+  const html = (icon ? `<img src="${icon}" alt="">` : "") + `<span>${name}</span>` + (game.phase === "wait" ? "" : `<small>Manche ${game.round}</small>`), bar = document.getElementById("phase-name");
   if (bar.dataset.k !== name + game.round) { bar.dataset.k = name + game.round; bar.innerHTML = html; }
 }
 function renderHint() {
@@ -1839,7 +1877,7 @@ function renderHint() {
   const b = game.battle, step = fight && b && (b.step === "blue" || b.step === "red") ? b.step : camp;   // couleur de la barre : joueur qui agit, neutre si l'étape concerne les deux
   const both = mode === "jeu" && (game.over || ["wait", "income", "place", "end"].includes(game.phase) || (fight && b && (b.step === "reveal" || b.step === "done")));
   document.getElementById("cmdbar").className = "cmdbar" + (show && !both ? " " + step : "");
-  renderPhaseBar();
+  renderPhaseBar(); renderIncome(); renderReady();
   btn.hidden = !direct;
   const left = box.querySelector(".left");
   if (!show) left.hidden = true;
@@ -1861,8 +1899,8 @@ function renderHint() {
   // Bouton check : valider la disposition, terminer son tour, ou sortir de la manche
   const pass = document.getElementById("btn-pass");
   pass.classList.toggle("red", camp === "red");
-  pass.disabled = !inGame || moving || botTurn();
-  pass.title = game.phase === "place" ? "Valider la disposition des tuiles" : !game.played ? "Passer : sortir de la manche"
+  pass.disabled = !inGame || game.phase === "place" || moving || botTurn();   // planification : chacun valide dans le bandeau de phase
+  pass.title = game.phase === "place" ? "Chaque joueur valide en haut, dans le bandeau de la manche" : !game.played ? "Passer : sortir de la manche"
     : contested().length ? "Terminer le tour et livrer les batailles" : game.done < 1 ? "Terminer le tour sans agir" : "Terminer le tour";
   pass.setAttribute("aria-label", pass.title);
   pass.classList.toggle("pulse", inGame && game.phase === "actions" && !!game.played && (budget(camp) < 1 || !RULES[game.played].possible(camp)));
@@ -1941,7 +1979,7 @@ var online = null;
 // Joueur qui doit agir maintenant : lui seul modifie la partie et envoie le nouvel état
 function onlineOwner() {
   if (game.over || game.phase === "wait") return null;
-  if (game.phase === "income") return game.favor;
+  if (game.phase === "income") return gotIncome(game.favor) ? other(game.favor) : game.favor;   // chacun reçoit son revenu, puis le second lance la planification
   if (game.phase === "end") return nextFavor();
   if (game.phase === "place" || game.phase === "upkeep") return game.queue[0] || game.turn;
   const st = game.phase === "battles" && game.battle ? game.battle.step : null;
@@ -2076,11 +2114,11 @@ function playEditedMap() {
 function waitGame() {
   syncIdle(); clearHistory();
   Object.assign(game, { bot: null, round: 1, phase: "wait", report: null, out: { blue: false, red: false }, played: null, slot: 0, left: 0, done: 0, queue: [], battle: null, over: null });
-  renderUpkeep(); renderIncome(); deselect(); renderHand(); renderBattle();
+  renderUpkeep(); deselect(); renderHand(); renderBattle();
 }
 document.getElementById("btn-newgame").addEventListener("click", e => { e.stopPropagation(); if (!moving) openModePick(); });
 function newGame() {
-  leaveOnline(); savedGame = null; startBoard = snapshotBoard();
+  leaveOnline(); savedGame = null; startBoard = snapshotBoard(); rotOf = { blue: HOME_ROT, red: HOME_ROT }; rotStep = null;
   if (settling) { clearTimeout(settling.timer); settling = null; hideNext(); }
   clearRuins(); hideRazeMsg(); clearHistory();
   Object.assign(game, { favor: "blue", track: 0, turn: "blue", round: 1, report: null, down: { blue: [], red: [] }, tiles: { blue: [], red: [] }, order: { blue: [...DEFAULT_ORDER], red: [...DEFAULT_ORDER] },
@@ -2090,10 +2128,10 @@ function newGame() {
   ["victory", "round-end", "confirm-pass"].forEach(id => document.getElementById(id).classList.remove("show"));
   startRound();
 }
-function clearHistory() { histStack.length = 0; histMoves.length = 0; pendingMove = null; histIdx = -1; }
+function clearHistory() { rewinding = null; histStack.length = 0; histMoves.length = 0; pendingMove = null; histIdx = -1; }
 // Affiche l'étape en cours (reprise d'une partie mise de côté)
 function renderPhase() {
-  renderUpkeep(); renderIncome();
+  renderUpkeep();
   document.getElementById("round-end").classList.toggle("show", game.phase === "end" && !game.over);
   if (game.phase === "end" && !game.over) showRoundEnd();
   if (game.phase === "battles" && !game.over) { if (game.battle.cell !== null && !isBattle(cells[game.battle.cell]) && game.battle.step !== "done") game.battle.cell = null; if (game.battle.cell === null && !contested().length) { endBattles(); return; } }
@@ -2145,27 +2183,41 @@ function yieldOf(c, camp) {
 const harvestOf = camp => HARVEST + cells.reduce((n, c) => n + yieldOf(c, camp), 0);
 const storeOf = camp => STORE + FARM_STORE * activeCount(camp, "ferme");   // ressources gardées d'une manche à l'autre
 function harvest() {
-  ["blue", "red"].forEach(k => { resources[k] += harvestOf(k); });
-  game.phase = "income"; game.tiles = { blue: [...game.order.blue], red: [...game.order.red] };
+  game.phase = "income"; game.got = { blue: false, red: false }; game.tiles = { blue: [...game.order.blue], red: [...game.order.red] };
   game.queue = [game.favor, other(game.favor)]; game.turn = testCamp = game.favor;
-  renderResources(); deselect(); renderHand(); renderIncome();
+  renderResources(); deselect(); renderHand();
 }
-// Panneau de revenu : affiché jusqu'au clic sur « Suivant », puis la disposition des tuiles commence
+// Production : chaque joueur clique sur son revenu (boutons du bandeau de phase) pour le recevoir ; le bot prend le sien seul (botTick).
+// En ligne, chacun clique chez lui quand il veut (online.got : manche du clic) ; le gain est compté à son tour d'envoi, voir onlineTick.
+const gotIncome = k => !game.got || game.got[k];   // (partie en ligne commencée avec une version plus ancienne : revenu déjà versé)
+const allGot = () => gotIncome("blue") && gotIncome("red");
+function collect(k) {
+  if (mode !== "jeu" || game.phase !== "income" || game.over || gotIncome(k)) return;
+  if (online && onlineOwner() !== k) { if (k === online.me) online.got = game.round; renderHint(); return; }
+  resources[k] += harvestOf(k); game.got[k] = true;
+  renderResources(); renderHand();
+  if (allGot()) document.getElementById("btn-next").focus({ preventScroll: true });
+}
 function renderIncome() {
-  const m = document.getElementById("round-msg"), on = mode === "jeu" && game.phase === "income";
-  m.classList.toggle("show", on);
-  if (!on) return;
-  m.innerHTML = `<img class="phase-ico" src="${PHASES.income[1]}" alt="Production"><b>Manche ${game.round} — production</b>` + ["blue", "red"].map(k => `<span class="hv ${k}">+${harvestOf(k)}<img src="${RESOURCE_ICON}" alt="ressources"></span>`).join("")
-    + (foeTurn() ? `<small>En attente du joueur ${campName(game.favor)}…</small>` : `<button class="next" type="button">Suivant</button>`);
-  m.onclick = e => e.stopPropagation();
-  if (foeTurn()) return;
-  m.querySelector(".next").addEventListener("click", () => { game.phase = "place"; renderIncome(); deselect(); renderHand(); });
-  m.querySelector(".next").focus({ preventScroll: true });
+  const on = mode === "jeu" && game.phase === "income" && !game.over, next = document.getElementById("btn-next");
+  ["blue", "red"].forEach(k => {
+    const b = document.getElementById("gain-" + k), got = on && (gotIncome(k) || (online && k === online.me && online.got === game.round)), mine = online ? k === online.me : k !== game.bot;
+    b.hidden = !on; if (!on) return;
+    b.classList.toggle("got", got); b.disabled = got || !mine;
+    const html = `+${harvestOf(k)}<img src="${RESOURCE_ICON}" alt="">`; if (b._html !== html) b.innerHTML = b._html = html;
+    b.title = `Joueur ${campName(k)} : ` + (got ? "revenu reçu" : (mine ? "recevoir " : "va recevoir ") + plural(harvestOf(k), "ressource")); b.setAttribute("aria-label", b.title);
+  });
+  if (on && allGot() && !foeTurn()) {   // tous les revenus reçus : bouton « suivant » à la place du bouton valider
+    next.classList.toggle("red", game.favor === "red");   // couleur du joueur qui commence la manche
+    next.title = `Passer à la planification (le joueur ${campName(game.favor)} commence la manche)`; next.setAttribute("aria-label", next.title); next.hidden = false;
+  } else if (!settling?.ready) next.hidden = true;
 }
-// --- Disposition : les deux joueurs rangent leurs tuiles en même temps, même sur un seul écran ; une seule validation lance les actions.
+["blue", "red"].forEach(k => document.getElementById("gain-" + k).addEventListener("click", e => { e.stopPropagation(); collect(k); }));
+function startPlacement() { game.phase = "place"; game.ready = { blue: false, red: false }; deselect(); renderHand(); }
+// --- Disposition : les deux joueurs rangent leurs tuiles en même temps, même sur un seul écran ; chacun valide avec son bouton.
 // Contre le bot ou en ligne, les tuiles de l'adversaire restent cachées jusqu'au début des actions.
 // En ligne, chacun valide de son côté (online.placed : manche validée) ; l'envoi se fait dans l'ordre de game.queue, voir onlineTick.
-const canArrange = camp => mode === "jeu" && game.phase === "place" && !game.over && (online ? camp === online.me && online.placed !== game.round && game.queue.includes(camp) : camp !== game.bot);
+const canArrange = camp => mode === "jeu" && game.phase === "place" && !game.over && (online ? camp === online.me && online.placed !== game.round && game.queue.includes(camp) : camp !== game.bot && !game.ready?.[camp]);
 const arranging = () => canArrange("blue") || canArrange("red");
 const pickedTile = { blue: null, red: null };
 let dragging = 0;   // tuiles tenues en ce moment (les deux joueurs peuvent glisser en même temps sur un écran tactile)
@@ -2219,23 +2271,47 @@ function startTileDrag(e, tile, i, camp) {
   document.addEventListener("keydown", key, true);
 }
 // Bouton check pendant le rangement : sur un seul écran, il vaut pour les deux joueurs
-function validatePlacement() {
-  if (!arranging()) return;
-  pickedTile.blue = pickedTile.red = null;
-  if (online) { online.placed = game.round; renderHand(); refreshTest(); return; }
+// Chaque joueur valide son rangement avec son bouton du bandeau de phase (et peut le reprendre tant que les actions n'ont pas commencé).
+// À 2 sur cet écran, une fois les deux rangements validés, le bouton « joueur suivant » lance les actions ; contre le bot, elles commencent aussitôt.
+const isReady = k => online ? (k === online.me && online.placed === game.round) || !game.queue.includes(k) : !!game.ready?.[k];
+const allReady = () => isReady("blue") && isReady("red");
+function validatePlacement(k) {
+  if (mode !== "jeu" || game.phase !== "place" || game.over) return;
+  if (online) { if (!canArrange(k)) return; pickedTile[k] = null; online.placed = game.round; renderHand(); refreshTest(); return; }
+  if (k === game.bot) return;
+  game.ready = { blue: false, red: false, ...game.ready }; game.ready[k] = !game.ready[k]; pickedTile[k] = null;
+  if (game.bot) { launchActions(); return; }
+  renderTiles(k); renderHint();   // l'autre joueur est peut-être en train de glisser une tuile : ses tuiles ne sont pas redessinées
+  if (allReady()) document.getElementById("btn-next").focus({ preventScroll: true });
+}
+function launchActions() {
   if (game.bot) game.tiles[game.bot] = BOT.order(botState(), game.bot);
   ["blue", "red"].forEach(k => { game.order[k] = [...game.tiles[k]]; });
   game.queue = []; startActions();
 }
+function renderReady() {
+  const on = mode === "jeu" && game.phase === "place" && !game.over;
+  ["blue", "red"].forEach(k => {
+    const b = document.getElementById("ok-" + k), got = on && isReady(k), mine = online ? k === online.me : k !== game.bot;
+    b.hidden = !on; if (!on) return;
+    b.classList.toggle("got", got); b.disabled = !mine || (got && !!online);
+    b.title = `Joueur ${campName(k)} : ` + (got ? "rangement validé" + (b.disabled ? "" : " (cliquer pour le modifier)") : mine ? "valider le rangement de ses tuiles" : "rangement en cours"); b.setAttribute("aria-label", b.title);
+  });
+  if (on && !online && allReady()) {
+    const next = document.getElementById("btn-next");
+    next.classList.toggle("red", game.favor === "red"); next.title = `Joueur suivant : au ${campName(game.favor)} de commencer`; next.setAttribute("aria-label", next.title); next.hidden = false;
+  }
+}
+["blue", "red"].forEach(k => document.getElementById("ok-" + k).addEventListener("click", e => { e.stopPropagation(); validatePlacement(k); }));
 function startActions() { game.phase = "actions"; clearHistory(); beginTurn(game.favor); }
 // --- Actions : un joueur joue une tuile, fait ses actions, puis la main passe
 // Toute tuile visible peut être jouée sans agir, à condition de payer son emplacement
 // Raison pour laquelle une tuile n'est pas jouable ("" = jouable)
-function tileBlock(camp, i) {
+function tileBlock(camp, i, res = resources[camp]) {
   const id = game.tiles[camp][i];
   if (!id) return "emplacement vide";
   if (game.down[camp].includes(id)) return "tuile retournée jusqu'à la fin de la manche";
-  if (resources[camp] + slotGain(camp, i) < 0) return `il faut ${plural(-slotGain(camp, i), "ressource")} pour l'emplacement`;
+  if (res + slotGain(camp, i) < 0) return `il faut ${plural(-slotGain(camp, i), "ressource")} pour l'emplacement`;
   return "";
 }
 const canPlay = camp => !game.out[camp] && game.tiles[camp].some((_, i) => !tileBlock(camp, i));
@@ -2250,13 +2326,20 @@ function nextTurn(camp) {
   const next = canPlay(other(camp)) ? other(camp) : canPlay(camp) ? camp : null;
   if (next) beginTurn(next); else endActions();
 }
+// État de l'historique juste avant que la tuile en cours soit jouée (−1 : introuvable)
+function beforeTile() { let h = histIdx; while (h >= 0 && JSON.parse(histStack[h]).game.played) h--; return h >= 0 && JSON.parse(histStack[h]).game.turn === game.turn ? h : -1; }
+// Ressources avec lesquelles on peut choisir une tuile : si une autre est déjà jouée, celles d'avant, puisque changer de tuile annule tout
+function tileFunds(camp) { const h = game.played && camp === game.turn ? beforeTile() : -1; return h < 0 ? resources[camp] : JSON.parse(histStack[h]).resources[camp]; }
+let tileWait = 0;   // tuile cliquée pendant un déplacement : choisie dès que l'unité est arrivée
 function playTile(i) {
-  if (mode !== "jeu" || game.phase !== "actions" || game.over || moving || settling) return;
-  if (game.played) {   // changer de tuile : tout ce qui a été fait ce tour est annulé
-    if (game.slot === i) return;
-    let h = histIdx; while (h >= 0 && JSON.parse(histStack[h]).game.played) h--;
-    if (h < 0) return;
-    const camp = game.turn; restoreState(h); if (game.turn !== camp) return;
+  clearTimeout(tileWait);
+  if (mode !== "jeu" || game.phase !== "actions" || game.over || settling) return;
+  if (rewinding) { rewinding.slot = i; return; }   // annulation en cours : seule la dernière tuile cliquée compte
+  if (moving) { const camp = game.turn; tileWait = setTimeout(() => { if (game.turn === camp) playTile(i); }, 60); return; }
+  if (game.played) {   // changer de tuile : tout ce qui a été fait ce tour est annulé, et la nouvelle tuile est choisie à la place
+    if (game.slot === i || tileBlock(game.turn, i, tileFunds(game.turn))) return;   // nouvelle tuile impossible : rien n'est annulé
+    const h = beforeTile(); if (h < 0) return;
+    rewind(h, i); return;
   }
   const camp = game.turn;
   if (tileBlock(camp, i)) return;
@@ -2290,10 +2373,10 @@ function settled(camp) {
   if (game.bot || online || !canPlay(other(camp))) { finishSettle(); return; }
   settling.ready = true;
   const b = document.getElementById("btn-next");
-  b.classList.toggle("red", camp === "blue"); b.hidden = false;
+  b.classList.toggle("red", camp === "blue"); b.title = `Joueur suivant : au ${campName(other(camp))} de jouer`; b.setAttribute("aria-label", b.title); b.hidden = false;
   updateHistBtns(); b.focus({ preventScroll: true });
 }
-document.getElementById("btn-next").addEventListener("click", e => { e.stopPropagation(); finishSettle(); });
+document.getElementById("btn-next").addEventListener("click", e => { e.stopPropagation(); if (game.phase === "income") startPlacement(); else if (game.phase === "place") { if (allReady()) launchActions(); } else finishSettle(); });
 function hideNext() { document.getElementById("btn-next").hidden = true; }
 function finishSettle() {
   if (!settling) return;
@@ -2400,13 +2483,14 @@ const tilesHidden = camp => game.phase === "place" && (online ? camp !== online.
 function fillSlots(row, camp, idle, before) {
   const mine = camp === game.turn, place = !idle && canArrange(camp), act = !idle && mine && game.phase === "actions" && !game.over && !settling,
     tiles = tilesHidden(camp) ? [] : game.tiles[camp].length ? game.tiles[camp] : game.order[camp];
+  const funds = act ? tileFunds(camp) : 0;
   row.classList.toggle("placing", place);
   SLOTS.forEach((g, i) => {
     const slot = document.createElement("div"); slot.className = "pslot"; slot.dataset.i = i;
     const id = tiles[i], n = i && game.phase === "actions" && game.down[camp].length, cost = n ? slotGain(camp, i) : g;   // coût réel, tuiles retournées comprises
     slot.innerHTML = `<span class="lab"${cost === g ? "" : ` title="${plural(-g, "ressource")}, plus ${n} pour ${n > 1 ? "les tuiles retournées" : "la tuile retournée"}"`}>${slotLabel(i, cost)}</span><div class="hole"></div>`;
     if (id) {
-      const a = actionDef(id), b = document.createElement("button"), why = act && game.slot !== i ? tileBlock(camp, i) : act && !game.played ? tileBlock(camp, i) : "";
+      const a = actionDef(id), b = document.createElement("button"), why = act && !(game.played && game.slot === i) ? tileBlock(camp, i, funds) : "";
       b.type = "button"; b.dataset.id = id;
       const played = act && game.played && game.slot === i, down = game.down[camp].includes(id);
       b.className = "tile" + (played ? " played" : "") + (down ? " down" : act && !played && why ? " off" : "") + (place && pickedTile[camp] === i ? " picked" : "") + (act && game.played && !played ? " rest" : "");
@@ -2863,8 +2947,8 @@ function botState() {
 function showBotStep(icon, text, marks = [], then = null) {
   clearBotStep();
   botStep = { then, shown: performance.now() };
-  const [to, from] = marks, layer = el("g", { class: "bot-marks", "pointer-events": "none" });
-  const ring = (c, dash) => ["#000", "#ffd84a"].forEach((color, i) => layer.append(el("polygon", { points: corners(c.x, c.y, SIZE - 3).map(p => p.join(",")).join(" "), fill: "none", stroke: color, "stroke-width": i ? 5 : 9, "stroke-linejoin": "round", ...(dash ? { "stroke-dasharray": "10 7" } : {}) })));
+  const [to, from] = marks, layer = el("g", { class: "bot-marks", "data-rot": rot, "pointer-events": "none" });
+  const ring = (c, dash) => ["#000", "#ffd84a"].forEach((color, i) => layer.append(el("polygon", { points: corners(c.x, c.y, SIZE - 3, rot).map(p => p.join(",")).join(" "), fill: "none", stroke: color, "stroke-width": i ? 5 : 9, "stroke-linejoin": "round", ...(dash ? { "stroke-dasharray": "10 7" } : {}) })));
   if (from) {   // déplacement : départ en pointillé, flèche vers l'arrivée
     ring(from, true);
     const d = Math.hypot(to.x - from.x, to.y - from.y), ux = (to.x - from.x) / d, uy = (to.y - from.y) / d, x1 = from.x + ux * 8, y1 = from.y + uy * 8, x2 = to.x - ux * 17, y2 = to.y - uy * 17;
@@ -2911,8 +2995,9 @@ function botTick() {
   if (botStep) return;   // le joueur lit l'étape : on attend « Suivant »
   if (mode !== "jeu" || !game.bot || game.over || moving || settling || mapPickOpen()) return;
   const k = game.bot, me = other(k), key = [game.round, game.phase, game.turn].join();
-  if (key !== botSeen) { botSeen = key; if (botTurn()) botWait(700); }   // laisse le temps de voir que la main a changé
+  if (key !== botSeen) { botSeen = key; if (botTurn() || game.phase === "income") botWait(700); }   // laisse le temps de voir que la main a changé
   if (performance.now() < botAt) return;
+  if (game.phase === "income") { collect(k); return; }
   if (game.phase === "actions" && game.turn === k) {
     if (!game.played) {
       const p = BOT.plan(botState(), k);
@@ -3089,6 +3174,7 @@ function onlineTick() {
       Object.assign(o, { v: g.v, last: snapState(), owner: onlineOwner(), sig: onlineSig() });
       renderNet(); return;
     }
+    if (o.owner === o.me && game.phase === "income" && o.got === game.round) collect(o.me);   // revenu cliqué avant mon tour d'envoi
     if (o.owner === o.me && game.phase === "place" && !game.over) {
       if (game.queue[0] === o.me && o.placed === game.round) {   // mon rangement est validé et c'est à moi d'envoyer
         game.order[o.me] = [...game.tiles[o.me]]; game.queue.shift();
@@ -3106,7 +3192,7 @@ function onlineTick() {
 }
 function renderNet() {
   const bar = document.getElementById("net-bar"), o = online, own = onlineOwner(), mine = game.phase === "place" && !game.over ? arranging() : own === o.me;
-  const doing = { income: "découvre le revenu", place: "range ses tuiles", upkeep: "paie ses mercenaires", battles: "mène la bataille", end: "lance la manche suivante" }[game.phase] || "joue";
+  const doing = { income: "reçoit son revenu", place: "range ses tuiles", upkeep: "paie ses mercenaires", battles: "mène la bataille", end: "lance la manche suivante" }[game.phase] || "joue";
   const text = `Vous êtes ${campName(o.me)} — ` + (o.failed ? "connexion perdue, nouvel essai…" : game.over ? "partie terminée" : !o.joined ? "en attente de l'adversaire" : mine ? "à vous" : own ? `le joueur ${campName(own)} ${doing}` : "chargement…");
   if (bar.textContent !== text) bar.textContent = text;
   bar.classList.toggle("red", o.me === "red"); bar.classList.toggle("mine", mine && !o.failed && o.joined); bar.classList.toggle("off", o.failed);
@@ -3169,10 +3255,28 @@ function restoreState(i) {
 function undo() {
   if (document.getElementById("btn-undo").disabled) return;
   if (settling) { settling = null; hideNext(); restoreState(histIdx); return; }   // fin de tour pas encore transmise : retour au tour en cours
+  stepBack();
+}
+// Revient d'un état en arrière. Si c'était un déplacement, l'unité refait le trajet à l'envers ; then() une fois l'état revenu et le trajet fini
+function stepBack(then = null, ms = 1000) {
   const m = histMoves[histIdx];
-  if (!m) { restoreState(histIdx - 1); return; }
+  if (!m) { restoreState(histIdx - 1); if (then) then(); return; }
   const from = cells[m.from], to = cells[m.to], before = movePositions(to, from, m.camp);
-  restoreState(histIdx - 1); animateUnits(before, from);
+  restoreState(histIdx - 1);
+  pendingMove = { from: m.to, to: m.from, camp: m.camp, ghost: null };   // en ligne, l'adversaire voit aussi le trajet inverse
+  animateUnits(before, from, () => { pendingMove = null; if (then) setTimeout(then); }, 0, null, ms);
+}
+// Changement de tuile : annule une à une les actions du tour, de la plus récente à la plus ancienne, jusqu'à l'état h, puis choisit la tuile slot
+let rewinding = null;
+function rewind(h, slot) {
+  const job = rewinding = { slot }, several = histMoves.slice(h + 1, histIdx + 1).filter(Boolean).length > 1;
+  const next = () => {
+    if (rewinding !== job) return;
+    if (mode !== "jeu" || game.phase !== "actions" || histIdx < h) { rewinding = null; return; }   // partie quittée entre-temps
+    if (histIdx > h) { stepBack(next, several ? 600 : 1000); return; }
+    rewinding = null; playTile(job.slot);
+  };
+  next();
 }
 function redo() {
   if (document.getElementById("btn-redo").disabled) return;
@@ -3192,8 +3296,7 @@ document.addEventListener("keydown", e => {   // Ctrl+Z, Ctrl+Y ou Ctrl+Maj+Z
 // Bouton check : valide la disposition, termine le tour, ou fait sortir de la manche (avec confirmation)
 document.getElementById("btn-pass").addEventListener("click", e => {
   e.stopPropagation();
-  if (game.phase === "place") validatePlacement();
-  else if (game.played) endTurn();
+  if (game.played) endTurn();
   else confirmPass();
 });
 function confirmPass() {
@@ -3214,14 +3317,16 @@ function confirmPass() {
 // Le zoom change seulement le cadrage du SVG (viewBox) : l'en-tête, la piste, la zone joueur, les panneaux et l'anneau de choix gardent leur taille.
 // Au-delà de 100 %, on déplace le plateau en le faisant glisser ; l'anneau de choix est recadré pour rester entier à l'écran.
 let zoom = 1;
+let spin = null;   // rotation du plateau en cours d'animation (voir rotateBoard)
 const view = { x: 0, y: 0 };   // point du plateau au centre de l'écran
-const boardScale = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / (w + 2 * pad), r.height / (h + 2 * pad)) * zoom; };
+const boardScale = () => { const r = svg.getBoundingClientRect(); return Math.min(r.width / (boardW() + 2 * pad), r.height / (boardH() + 2 * pad)) * zoom; };
 const clampTo = (v, m) => Math.max(-m, Math.min(m, v));
 function applyView() {
   if (zoom <= 1) view.x = view.y = 0;
-  view.x = clampTo(view.x, w / 2); view.y = clampTo(view.y, h / 2);
-  const W = (w + 2 * pad) / zoom, H = (h + 2 * pad) / zoom;
-  svg.setAttribute("viewBox", `${view.x - W / 2} ${view.y - H / 2} ${W} ${H}`);
+  view.x = clampTo(view.x, boardW() / 2); view.y = clampTo(view.y, boardH() / 2);
+  const [bw, bh] = spin ? spin.size : [boardW(), boardH()], [vx, vy] = spin ? spinPt(view.x, view.y) : [view.x, view.y];   // rotation en cours : cadrage intermédiaire
+  const W = (bw + 2 * pad) / zoom, H = (bh + 2 * pad) / zoom;
+  svg.setAttribute("viewBox", `${vx - W / 2} ${vy - H / 2} ${W} ${H}`);
   document.body.classList.toggle("zoomed", zoom > 1);
   sizeRing();
   placeRazeTip(); renderMoveCosts();
@@ -3246,11 +3351,54 @@ function setZoom(pct) {
   i.value = v; i.setAttribute("aria-valuetext", v + " %"); document.getElementById("zoom-val").textContent = v + " %";
   applyView(); fitScroll(); showRing();
 }
+// Pivote le plateau de d quarts de tour (1 : vers la droite, −1 : vers la gauche), en gardant le même point au centre de l'écran.
+// Affichage seulement : chaque joueur en ligne a sa propre orientation.
+// Animation : le plateau est aussitôt dans son orientation finale, puis dessiné avec un angle de retard (spin.a, en degrés) qui revient à 0.
+// Les cases et contours tournent par calque ; bâtiments et unités suivent le même arc en restant droits.
+const SPIN_MS = 600;
+const spinPt = (x, y) => { const a = spin.a * Math.PI / 180, k = Math.cos(a), n = Math.sin(a); return [x * k - y * n, x * n + y * k]; };
+function drawSpin() {
+  const a = spin ? spin.a : 0, full = 90 * rot + a;   // cases, textures et contours : dessinés une fois pour toutes, c'est le calque entier qui tourne
+  [g, pulseLayer, outlineLayer, hlLayer].forEach(l => full ? l.setAttribute("transform", `rotate(${full})`) : l.removeAttribute("transform"));
+  svg.querySelectorAll(".bot-marks").forEach(e => e.setAttribute("transform", `rotate(${90 * (rot - e.dataset.rot) + a})`));   // repères du bot
+  cells.forEach(c => { let x = 0, y = 0;
+    [...c.top.children].forEach(e => {
+      const v = n => +e.getAttribute(n);
+      if (e.tagName === "circle") { x = v("cx"); y = v("cy"); } else if (e.tagName !== "g") { x = v("x") + v("width") / 2; y = v("y") + v("height") / 2; }   // g : bâtiment fendu, même centre que son cadre
+      if (e._base === undefined) e._base = e.getAttribute("transform") || "";
+      const [px, py] = spin ? spinPt(x, y) : [x, y], t = (a ? `translate(${px - x} ${py - y}) ` : "") + e._base;
+      t ? e.setAttribute("transform", t) : e.removeAttribute("transform");
+    });
+  });
+  applyView();
+}
+function stepSpin(now) {
+  if (!spin) return;
+  const t = Math.min(1, Math.max(0, now - spin.t0) / SPIN_MS), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+  if (t === 1) { spin = null; document.body.classList.remove("spinning"); }
+  else { spin.a = spin.a0 * (1 - e); spin.size = [boardW(), boardH()].map((v, i) => v + (spin.size0[i] - v) * (1 - e)); requestAnimationFrame(stepSpin); }
+  drawSpin();
+  if (!spin && selected) { showRing(); openRing(selected); sizeRing(); }   // anneau ouvert : il réapparaît autour de sa case
+}
+function rotateBoard(d) {
+  if (moving) { setTimeout(rotateBoard, 100, d); return; }   // attend la fin du déplacement en cours
+  const from = spin ? spin.a : 0, size = spin ? spin.size : [boardW(), boardH()], running = !!spin;   // clics rapprochés : on repart de l'angle affiché
+  rot = (rot + d + 4) % 4;
+  [view.x, view.y] = turn(view.x, view.y, d);
+  cells.forEach(c => { const p = toPixel(c.q, c.r); [c.x, c.y] = turn(p.x, p.y); });   // centre affiché de la case, pour son contenu, l'anneau et les bulles
+  cells.forEach(c => renderBuilding(c));
+  const now = performance.now();
+  spin = { a: from - 90 * d, a0: from - 90 * d, size, size0: size, t0: matchMedia("(prefers-reduced-motion: reduce)").matches ? now - SPIN_MS : now };
+  ringLayer.replaceChildren(); document.body.classList.add("spinning");
+  fitScroll();
+  if (now - spin.t0 >= SPIN_MS) stepSpin(now); else { drawSpin(); if (!running) requestAnimationFrame(stepSpin); }
+}
 { const bar = document.getElementById("zoombar"), wrap = svg.parentElement;
   document.getElementById("scorebar").addEventListener("click", e => e.stopPropagation());
   bar.addEventListener("click", e => {
     e.stopPropagation();   // ne ferme pas l'anneau et n'annule pas l'action en cours
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.rot) { turnBoard(+b.dataset.rot); return; }
     setZoom(b.dataset.z ? Math.round(zoom * 100) + +b.dataset.z : 100);
   });
   document.getElementById("zoom").addEventListener("input", e => setZoom(+e.target.value));
@@ -3265,7 +3413,7 @@ function setZoom(pct) {
   });
   const stop = () => { drag = null; document.body.classList.remove("panning"); setTimeout(() => { dragged = false; }); };
   window.addEventListener("pointerup", stop); window.addEventListener("pointercancel", stop);
-  window.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);   // un glissement n'est pas un clic
+  window.addEventListener("click", e => { if (dragged || (spin && wrap.contains(e.target))) { e.stopPropagation(); e.preventDefault(); } }, true);   // un glissement n'est pas un clic
   wrap.addEventListener("dragstart", e => e.preventDefault());
   // Molette ou pavé tactile (Maj + molette : horizontal) et flèches du clavier : déplacent aussi la caméra
   const pan = (dx, dy) => { const k = boardScale(); view.x += dx / k; view.y += dy / k; applyView(); };
@@ -3285,8 +3433,7 @@ function setZoom(pct) {
 // Marge de défilement : assez de place pour l'anneau autour des cases du haut et du bas
 function fitScroll() {
   const rect = svg.getBoundingClientRect(), scale = boardScale();
-  const boardH = (h + 2 * pad) * scale;
-  const gap = (rect.height - boardH) / 2;                       // vide déjà présent au-dessus du plateau
+  const gap = (rect.height - (boardH() + 2 * pad) * scale) / 2;                       // vide déjà présent au-dessus du plateau
   const need = (ringRadius(MAX_OPTS) + ITEM_OUT + 6) * scale / zoom - pad * scale;             // dépassement de l'anneau hors du viewBox
   const wrapPad = rect.top - svg.parentElement.getBoundingClientRect().top;   // marge 2vmin du conteneur
   const extra = zoom > 1 ? 0 : Math.max(0, Math.ceil(need - gap - wrapPad));
