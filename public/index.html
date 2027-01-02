@@ -533,7 +533,7 @@
   .units .force-in { width:calc(var(--k) * 4.8); height:calc(var(--k) * 4.8); font-size:calc(var(--k) * 2.6); }
   .units :is(.mvbox, .rng, .mv) { display:flex; align-items:center; gap:2px; }
   .units .rng { margin-left:auto; }
-  .units .pr { margin-left:auto; } .units .rng + .pr { margin-left:calc(var(--k) * 2.5); }
+  .units .pr { margin-left:auto; } .units .rng + .pr { margin-left:calc(var(--k) * 2.5); } @media (max-width:1340px) { .units .rng + .pr { margin-left:calc(var(--k) * 1.5); } .units .ur:has(> .rng + .pr) { gap:3px; } }
   .units .fpts { gap:1px; }
   .units .defs { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
   /* Appendice : même diagramme, mêmes dimensions et mêmes marges */
