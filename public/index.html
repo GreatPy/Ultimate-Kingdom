@@ -446,7 +446,9 @@
   /* Tuile retournée : dos de la tuile, jusqu'à la fin de la manche */
   .tile.down { background:repeating-linear-gradient(45deg, #4a4036 0 7px, #5a4e42 7px 14px); cursor:default; }
   .pside.red .tile.down { background:repeating-linear-gradient(45deg, #4a4036 0 7px, #5a4e42 7px 14px); }
-  .tile.down > * { display:none; }
+  .tile.down > :not(.back) { display:none; }
+  .tile .back { display:none; }
+  .tile.down .back { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center; color:#fff; font:800 18px/1 system-ui, sans-serif; text-shadow:0 1px 2px #000; }
   .tile.down::after { content:""; position:absolute; inset:9px; border:2px solid rgba(255,255,255,.35); border-radius:5px; }
   button.tile.down:hover { filter:none; }
   /* Grille des bâtiments du joueur : une colonne par type, 3 exemplaires ; un exemplaire construit est grisé */
@@ -766,7 +768,7 @@
 <div class="hand" id="hand" aria-label="Plateaux des deux joueurs"></div>
 <main class="card-gallery appendix" id="appendix" aria-label="Appendice : tuiles, bâtiments, unités"></main>
 <script>
-const SIDE = 5;               // cases par côté du grand hexagone (une rangée de plus tout autour)
+const SIDE = 4;               // cases par côté du grand hexagone : 37 territoires
 const R = SIDE - 1;           // rayon en coordonnées axiales
 const SIZE = 40;              // rayon d'une case (centre → sommet)
 const NS = "http://www.w3.org/2000/svg";
@@ -791,13 +793,14 @@ const CAVALIER = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADD
 const CATAPULTE = "data:image/png;base64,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";
 const RECRUE = "data:image/png;base64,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";
 // Chaque recrutement ou échange coûte 1 ressource. from : unité à échanger pour obtenir celle-ci (la recrue se place sur un territoire libre). force : force au corps à corps ; move : territoires parcourus par action (1 par défaut) ;
-// noForest : ne peut pas entrer en forêt ; soutien : archer = +1 de force à 2 territoires, catapulte = bâtiments adverses neutralisés à 3 territoires
+// noForest : ne peut pas entrer en forêt ; soutien : archer = +1 de force à 3 territoires, catapulte = bâtiments adverses neutralisés à 4 territoires ;
+// prod : ressources récoltées à chaque manche (voir yieldOf) ; cavalier et catapulte ne récoltent jamais
 const UNIT_TYPES = [
-  { id:"recrue",    label:"Recrue",    src: RECRUE,    force: 1 },
-  { id:"fantassin", label:"Fantassin", src: SWORD,     force: 2, from: "recrue" },
+  { id:"recrue",    label:"Recrue",    src: RECRUE,    force: 1, prod: 2 },
+  { id:"fantassin", label:"Fantassin", src: SWORD,     force: 2, prod: 1, from: "recrue" },
   { id:"cavalier",  label:"Cavalier",  src: CAVALIER,  force: 3, from: "fantassin", noForest: true, move: 2 },
-  { id:"archer",    label:"Archer",    src: ARCHER,    force: 1, from: "recrue", soutien: { force: 1, range: 2 } },
-  { id:"catapulte", label:"Catapulte", src: CATAPULTE, force: 1, from: "archer", soutien: { range: 3 }, noForest: true },
+  { id:"archer",    label:"Archer",    src: ARCHER,    force: 1, prod: 1, from: "recrue", soutien: { force: 1, range: 3 } },
+  { id:"catapulte", label:"Catapulte", src: CATAPULTE, force: 1, from: "archer", soutien: { range: 4 }, noForest: true },
 ];
 const unitType = t => UNIT_TYPES.find(u => u.id === t) || UNIT_TYPES.find(u => u.id === "fantassin");
 // Propriété « Soutien » (archer, catapulte) : icône cible ; archer = 1 point de force, catapulte = bâtiment barré
@@ -852,14 +855,17 @@ const BATTLE_ICON = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAA
 const UNITE_ICON = actionDef("recrutement").src;   // unité en général : dans un cercle, sur fond gris (classe gen-unit) ou à la couleur du joueur
 const MERC_ICON = actionDef("mercenaire").src;   // casque à cornes : tuile, carte et paiement des mercenaires
 const FAVOR_ICON = actionDef("benediction").src;     // pion Bénédiction : même icône que l'action Offrande et la phase Bénédiction
-// Emplacements du plateau joueur, de gauche à droite : ressources gagnées (+) ou payées (−) quand on joue la tuile posée dessus
-const SLOTS = [2, 0, -1, -2, -3];
-const HARVEST = 1;        // base du revenu et du stock
-const FARM = 2;           // ferme opérationnelle : ressources gagnées au revenu, et ressources gardées en fin de manche
+// Emplacements du plateau joueur, de gauche à droite : ressources payées (−) quand on joue la tuile posée dessus.
+// Chaque tuile retournée ajoute 1 au coût des emplacements payants (voir slotGain).
+const SLOTS = [0, -1, -2, -3, -4];
+const slotGain = (camp, i) => SLOTS[i] - (i ? game.down[camp].length : 0);
+const HARVEST = 3;        // base du revenu, à laquelle s'ajoute la récolte des unités
+const FOREST_YIELD = 1, FARM_YIELD = 1;   // récolte en plus, en forêt et sur une de ses fermes, pour une unité qui récolte déjà
+const STORE = 3, FARM_STORE = 3;          // ressources gardées en fin de manche : base, et en plus par ferme opérationnelle
 const ACTION_COST = 1;    // coût unique : 1 ressource par action
-const PALACE_PV = 5, PALACES_TO_WIN = 3;
+const PALACE_PV = 5, PALACES_TO_WIN = 2;
 const WIN_PV = 20;        // objectif de PV, vérifié en fin de manche
-const CASTLE_DEF = 3;     // défense du château et des palais
+const CASTLE_DEF = 2;     // défense du château et des palais
 const campName = k => k === "blue" ? "bleu" : "rouge";
 const signed = n => n > 0 ? "+" + n : n < 0 ? "−" + -n : "0";
 const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
@@ -892,7 +898,7 @@ const pv = { blue: 0, red: 0 };
 const mercsHidden = k => mode === "jeu" && (online ? k !== online.me : !!game.bot && k === game.bot);
 // Bataille gagnée : épées croisées dans le creux de la couronne de laurier
 const wonBattle = () => `<span class="won" role="img" aria-label="bataille gagnée"><img src="${PV_ICON}" alt=""><img class="sw" src="${BATTLE_ICON}" alt=""></span>`;
-// Rappel des conditions de victoire, au centre de l'en-tête : par palais (3 palais), par conquête (capturer le château ou un palais), par PV (20 PV)
+// Rappel des conditions de victoire, au centre de l'en-tête : par palais (2 palais), par conquête (capturer le château ou un palais), par PV (20 PV)
 function winHtml() {
   try {
     const ico = (src, alt) => `<img src="${src}" alt="${alt}">`, pal = ico(byId.palais.src, "palais");
@@ -905,8 +911,8 @@ function winHtml() {
 function renderScores() {
   const ord = k => { try { const first = k === game.favor; return mode === "test" ? "" : `<span class="ord" title="${first ? "A la Faveur : joue en premier cette manche" : "Joue en second cette manche"}">${first ? "1<sup>er</sup>" : "2<sup>nd</sup>"}</span>`; } catch (e) { return ""; } };   // pas d'ordre de jeu en mode test
   const mercs = k => { try { return mercsHidden(k) ? null : game.mercs[k]; } catch (e) { return 0; } };
-  const rev = k => { try { return harvestOf(k); } catch (e) { return HARVEST; } };   // appelé avant l'initialisation du plateau
-  const parts = ["blue", "red"].map(k => `<div class="sc ${k}" role="group" aria-label="Joueur ${k === "blue" ? "bleu" : "rouge"}">${ord(k)}${mercs(k) === null ? "" : `<span class="rc" title="Mercenaires en main"><img src="${MERC_ICON}" alt="mercenaires"><i>:</i>${mercs(k)}</span>`}<span class="rc" title="Revenu / stock max : ressources gagnées à chaque manche, et gardées au plus en fin de manche"><img src="${byId.ferme.src}" alt="revenu / stock max"><i>:</i>${rev(k)}</span><span class="rc" title="Ressources"><img src="${RESOURCE_ICON}" alt="ressources"><i>:</i>${resources[k]}</span><span class="rc" title="Points de victoire"><img src="${PV_ICON}" alt="PV"><i>:</i>${pv[k]}</span></div>`);
+  const rev = k => { try { return `${harvestOf(k)}&nbsp;/&nbsp;${storeOf(k)}`; } catch (e) { return `${HARVEST}&nbsp;/&nbsp;${STORE}`; } };   // appelé avant l'initialisation du plateau
+  const parts = ["blue", "red"].map(k => `<div class="sc ${k}" role="group" aria-label="Joueur ${k === "blue" ? "bleu" : "rouge"}">${ord(k)}${mercs(k) === null ? "" : `<span class="rc" title="Mercenaires en main"><img src="${MERC_ICON}" alt="mercenaires"><i>:</i>${mercs(k)}</span>`}<span class="rc" title="Revenu / stock max : ressources gagnées à la prochaine production avec les unités à leur place actuelle, et gardées au plus en fin de manche"><img src="${byId.ferme.src}" alt="revenu / stock max"><i>:</i>${rev(k)}</span><span class="rc" title="Ressources"><img src="${RESOURCE_ICON}" alt="ressources"><i>:</i>${resources[k]}</span><span class="rc" title="Points de victoire"><img src="${PV_ICON}" alt="PV"><i>:</i>${pv[k]}</span></div>`);
   document.getElementById("scorebar").innerHTML = parts[0] + winHtml() + parts[1];
 }
 function renderResources() {
@@ -918,8 +924,8 @@ renderResources();
 // Stock de bâtiments : 3 par type et par camp. Chaque bâtiment posé grise l'icône la plus à gauche encore libre.
 const STOCK = 3;
 const builtCount = (camp, building) => cells.filter(c => c.building === building && c.camp === camp).length;
-// Catapulte : tout bâtiment adverse à 3 territoires au plus reste en place mais est neutralisé (il ne compte plus pour les actions ni la récolte).
-// Seul le château n'est jamais neutralisé. Un palais neutralisé garde sa défense, mais ne compte pas pour la victoire aux 3 palais.
+// Catapulte : tout bâtiment adverse à 4 territoires au plus reste en place mais est neutralisé (il ne compte plus pour les actions ni la récolte).
+// Seul le château n'est jamais neutralisé. Un palais neutralisé garde sa défense, mais ne compte pas pour la victoire par palais.
 const catapultNear = (c, camp) => cells.some(n => n.units[other(camp)] === "catapulte" && hexDist(c, n) <= unitType("catapulte").soutien.range);
 const burning = c => !!c.building && c.building !== "chateau" && catapultNear(c, c.camp);
 const activeCount = (camp, building) => cells.filter(c => c.building === building && c.camp === camp && !burning(c)).length;
@@ -1010,10 +1016,12 @@ function applyMapEdits({ base, cap }) {
 const FOREST_HEX_SOLO = `<svg class="fh" viewBox="-11 -10 22 20" aria-hidden="true"><defs><clipPath id="fh-solo"><polygon points="10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66"/></clipPath></defs>`
   + `<image href="${FOREST_TEX}" x="-10" y="-8.66" width="20" height="17.32" preserveAspectRatio="xMidYMid slice" clip-path="url(#fh-solo)"/>`
   + `<polygon points="10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-// Emplacement +2 : la tuile jouée ici est ensuite retournée
+// Premier emplacement, gratuit : la tuile jouée ici est ensuite retournée
 const FLIP_ICON = `<svg class="disc" viewBox="0 0 24 24" role="img" aria-label="Tuile retournée ensuite"><title>La tuile jouée ici est ensuite retournée</title>`
   + `<path d="M5 13a7 7 0 1 0 3-6.6M8.6 2v4.8h4.8" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13a7 7 0 1 0 3-6.6M8.6 2v4.8h4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const slotLabel = i => (SLOTS[i] ? RES_HTML(signed(SLOTS[i])) : "") + (i === 0 ? FLIP_ICON : "");
+const slotLabel = (i, g = SLOTS[i]) => RES_HTML(signed(g)) + (i === 0 ? FLIP_ICON : "");
+// Dos d'une tuile retournée : 1 ressource de plus sur chaque emplacement payant
+const tileBack = () => `<span class="back">${RES_HTML(signed(-1))}</span>`;
 // Tuile d'action : icône de l'action, icône du bâtiment associé (au joueur de compter ses actions possibles)
 const tileHtml = a => `<img class="act" src="${a.src}" alt=""><span class="bld"><img src="${byId[a.building].src}" alt=""></span>`;
 const RES_HTML = n => `<span class="rc"><b>${n}</b><img src="${RESOURCE_ICON}" alt="ressource${Math.abs(parseInt(n)) > 1 ? "s" : ""}"></span>`;
@@ -1026,6 +1034,7 @@ const splitBuilding = () => { const n = ++splitN, tear = "54,0 42,32 58,48 40,72
 const forceIcons = n => `<span class="fpts" role="img" aria-label="Force : ${n}" title="Force : ${n}">${FORCE_HTML(1).repeat(n)}</span>`;   // une icône par point de force, sans chiffre
 const unitRowsHtml = (list = UNIT_TYPES) => list.map(u => `<div class="ur"><div class="unit-circle" title="${u.label}"><img src="${u.src}" alt="${u.label}"></div>${forceIcons(u.force)}`
       + `<span class="mvbox"><span class="mv" title="Déplacement : ${plural(u.move || 1, "territoire")} par action"><b>${u.move || 1}</b><img src="${actionDef("deplacement").src}" alt="déplacement"></span>${u.noForest ? barred(FOREST_HEX_SOLO, "Ne peut pas entrer en forêt") : ""}</span>`
+      + (u.prod ? `<span class="mv pr" title="Récolte : ${plural(u.prod, "ressource")} par manche, ${u.prod + FOREST_YIELD} en forêt, ${u.prod + FARM_YIELD} sur une de ses fermes"><b>${u.prod}</b><img src="${RESOURCE_ICON}" alt="récolte"></span>` : "")
       + (u.soutien ? `<span class="rng" title="Portée : ${u.soutien.range} territoires"><img src="${SOUTIEN_ICON}" alt="portée"><span class="rg"><svg viewBox="-11 -10 22 20" aria-hidden="true"><polygon points="10,0 5,8.66 -5,8.66 -10,0 -5,-8.66 5,-8.66"/></svg><b>${u.soutien.range}</b></span>`
           + (u.soutien.force ? forceIcons(u.soutien.force) + barred(FOREST_HEX_SOLO, "Sans effet dans une bataille en forêt")
             : `<span class="burn" title="Bâtiments adverses à portée neutralisés">${splitBuilding()}</span>`) + `</span>` : `<span></span>`)
@@ -1060,13 +1069,13 @@ function renderAppendix() {
   const box = document.getElementById("appendix");
   // Structure d'une manche : mêmes étapes et même ordre que dans les règles
   const steps = [
-    ["Production", PHASES.income[1], `Chacun reçoit son revenu : ${HARVEST} ressource, + ${FARM} par ferme.`],
+    ["Production", PHASES.income[1], `Chacun reçoit ${HARVEST} ressources, plus la récolte de ses unités.`],
     ["Planification", PHASES.place[1], "Toutes les tuiles redeviennent visibles, puis les deux joueurs rangent les leurs en même temps."],
     ["Action", PHASES.actions[1], "Le joueur qui a la Faveur commence. Chacun joue une tuile à son tour, ou sort de la manche. Les batailles ont lieu à la fin de chaque tour de Déplacement."],
     ["Paiement des mercenaires", MERC_ICON, "1 ressource par mercenaire gardé ; les autres sont défaussés."],
-    ["Stock", byId.ferme.src, `Chacun garde au plus ${HARVEST} ressource, + ${FARM} par ferme, et perd le reste.`],
+    ["Stock", byId.ferme.src, `Chacun garde au plus ${STORE} ressources, + ${FARM_STORE} par ferme, et perd le reste.`],
     ["Bénédiction", FAVOR_ICON, "Le joueur dont la couleur porte le pion gagne les PV de sa case. Le pion reste en place."],
-    ["Fin de partie", PV_ICON, `La partie s'arrête si un joueur a 3 palais opérationnels (victoire par palais) ou au moins ${WIN_PV} PV (victoire par PV). Sinon, la Faveur passe à l'autre joueur.`],
+    ["Fin de partie", PV_ICON, `La partie s'arrête si un joueur a ${PALACES_TO_WIN} palais opérationnels (victoire par palais) ou au moins ${WIN_PV} PV (victoire par PV). Sinon, la Faveur passe à l'autre joueur.`],
   ];
   const round = `<section><h2>Structure d'une manche</h2><ol class="ap-steps">`
     + steps.map(([t, ico, txt], i) => `<li class="ap-row"><span class="num">${i + 1}</span><div><b>${t}</b><br>${txt}</div><img class="ico" src="${ico}" alt=""></li>`).join("")
@@ -1080,14 +1089,16 @@ function renderAppendix() {
   };
   box.innerHTML = `<div class="appx">${round}<section><h2>Plateau joueur</h2><div class="ap-slots">`
     + SLOTS.map((g, i) => `<div class="pslot"><span class="lab">${slotLabel(i)}</span><div class="hole"><i>${i + 1}</i></div></div>`).join("")
-    + `</div><p>Jouée depuis l'emplacement ${signed(SLOTS[0])}, la tuile se retourne et échange sa place avec la première tuile visible à sa droite. Depuis un autre emplacement, elle part à droite des autres. On peut toujours jouer une tuile sans faire d'action, en payant son emplacement.</p></section>`
+    + `</div><p>Jouée depuis l'emplacement ${signed(SLOTS[0])}, la tuile se retourne et part tout à droite ; les autres glissent d'un cran vers la gauche. Chaque tuile retournée ajoute 1 au coût de tous les emplacements payants. Jouée depuis un autre emplacement, la tuile se place à droite des tuiles visibles, avant les tuiles retournées. On peut toujours jouer une tuile sans faire d'action, en payant son emplacement.</p></section>`
     + `<section><h2>Tuiles d'action</h2><div class="ap-list">` + ACTIONS.map(a => `<div class="ap-row"><div class="tile">${tileHtml(a)}</div><div><b>${a.label}</b> ${RES_HTML(1)} par action<br>${what[a.id]}`
       + `<br><small>${a.id === "mercenaire" ? "1 action par tour au plus" : `Actions par tour : 1 + ${byId[a.building].label.toLowerCase()}s opérationnel${a.building === "tour" || a.building === "caserne" ? "le" : ""}s`}</small></div></div>`).join("") + `</div></section>`
     + `<section><h2>Piste de bénédiction</h2><div class="ap-row"><img class="big" src="${FAVOR_ICON}" alt=""><div>Bénédiction, en fin de manche : le joueur dont la couleur porte le pion gagne 1 PV sur les cases 2 à 4, 2 PV sur les cases 5 et 6, 3 PV sur la case 7.<br>Le pion reste à sa place d'une manche à l'autre.</div></div></section>`
     + `<section><h2>Faveur</h2><div class="ap-row"><div>Le joueur qui a la Faveur commence la manche. Elle passe à l'autre joueur à chaque manche.</div></div></section>`
+    + `<section><h2>Récolte</h2><div class="ap-list">` + UNIT_TYPES.map(u => `<div class="ap-row"><img class="big" src="${u.src}" alt=""><div><b>${u.label}</b><br>${u.prod ? `${u.prod} en plaine, ${u.prod + FOREST_YIELD} en forêt, ${u.prod + FARM_YIELD} sur une de ses fermes` : "Ne récolte jamais, même sur une ferme"}</div></div>`).join("")
+      + `</div><p>Aucune récolte sur un territoire désolé, sur un autre bâtiment, ni sur une ferme neutralisée.</p></section>`
     + `<section><h2>Bâtiments</h2><div class="ap-list">`
-      + `<div class="ap-row"><img class="big" src="${byId.ferme.src}" alt=""><div><b>Ferme</b><br>Revenu et stock max : +${FARM} ressources par ferme, en plus de la ressource de base.</div></div>`
-      + `<div class="ap-row"><img class="big" src="${byId.palais.src}" alt=""><div><b>Palais</b> +${PALACE_PV} PV<br>Un palais par lot complet (1 ferme, 1 village, 1 tour, 1 caserne, 1 temple). En avoir 3 opérationnels en fin de manche fait gagner la partie.</div></div>`
+      + `<div class="ap-row"><img class="big" src="${byId.ferme.src}" alt=""><div><b>Ferme</b><br>Stock max : +${FARM_STORE} ressources. Seul bâtiment où une unité récolte, avec +${FARM_YIELD}.</div></div>`
+      + `<div class="ap-row"><img class="big" src="${byId.palais.src}" alt=""><div><b>Palais</b> +${PALACE_PV} PV<br>Un palais par lot complet (1 ferme, 1 village, 1 tour, 1 caserne, 1 temple). En avoir ${PALACES_TO_WIN} opérationnels en fin de manche fait gagner la partie.</div></div>`
       + `<div class="ap-row"><img class="big" src="${byId.chateau.src}" alt=""><div><b>Château et palais</b> ${FORCE_HTML(CASTLE_DEF)}<br>Défense de ${CASTLE_DEF}. En capturer un fait gagner la partie.</div></div></div></section>`
     + `<section><h2>Force des unités, mercenaires et bâtiments</h2><div class="units ap-tree">` + unitTreeHtml() + `</div><div class="units ap-tree">` + castleRowsHtml() + `</div></section>${battleHtml()}<section><h2>Carte Mercenaire</h2><div class="ap-row"><div class="ap-merc">${mercCardHtml()}</div><div>+1 de force dans une bataille, puis perdue, même en cas de victoire.<br>À 2 sur le même écran, chacun voit le nombre de mercenaires de l'autre. Contre le bot ou en ligne, il n'est révélé que pendant le paiement.<br>Paiement : 1 ressource par carte à la fin de chaque manche, après les actions.</div></div></section></div>`;
 }
@@ -1942,7 +1953,7 @@ const waitFoe = () => `<div class="battle-row handover neutral"><b>En attente du
 // ===== Mode jeu =====
 // Manche : revenu → disposition des tuiles → actions à tour de rôle (batailles à la fin de chaque tour de Déplacement) → paiement des mercenaires
 // → stock → bénédiction → vérification de fin de partie. game.favor : joueur qui a la Faveur, premier de la manche ; game.track : position du pion Bénédiction, gardée d'une manche à l'autre.
-// game.tiles[camp] : les 5 tuiles dans l'ordre des emplacements (indice 0 = emplacement +2) ; game.down[camp] : tuiles retournées, injouables jusqu'à la manche suivante.
+// game.tiles[camp] : les 5 tuiles dans l'ordre des emplacements (indice 0 = emplacement gratuit) ; game.down[camp] : tuiles retournées, toujours tout à droite, injouables jusqu'à la manche suivante.
 const DEFAULT_ORDER = ACTIONS.map(a => a.id);
 const game = { favor: "blue", track: 0, turn: "blue", round: 1, phase: "actions", report: null, down: { blue: [], red: [] }, tiles: { blue: [], red: [] }, order: { blue: [...DEFAULT_ORDER], red: [...DEFAULT_ORDER] },
   mercs: { blue: 0, red: 0 }, out: { blue: false, red: false }, played: null, slot: 0, left: 0, done: 0, queue: [], battle: null, over: null,
@@ -1974,7 +1985,7 @@ function mapThumb(snap) {
 }
 function openMapPick() {
   const running = game.phase !== "wait" && !game.over, list = BOARD_MAPS.map(m => ({ label: m.label, note: "Carte fournie", snap: presetSnap(m) }))
-    .concat(loadSavedMaps().filter(m => Array.isArray(m?.cells)).map(m => ({ label: String(m.title).trim(), note: "Carte enregistrée", snap: m.cells, title: String(m.title).trim() })));
+    .concat(loadSavedMaps().filter(m => Array.isArray(m?.cells)).map(m => ({ label: String(m.title).trim(), note: fitSnap(m.cells) === m.cells ? "Carte enregistrée" : "Carte enregistrée, adaptée à 37 territoires", snap: fitSnap(m.cells), title: String(m.title).trim() })));
   // Carte à présélectionner : celle qu'on vient de créer, sinon le plateau affiché (aucune partie) ou celui de la dernière partie
   const base = mapDraft || { snap: game.phase === "wait" || !startBoard ? snapshotBoard() : startBoard };
   const key = snapKey(base.snap);
@@ -2123,9 +2134,16 @@ function renderUpkeep() {
 function payUpkeep(k) {
   resources[k] -= game.keep; game.mercs[k] = game.keep; game.queue.shift(); nextUpkeep();
 }
-// --- Revenu : 1 ressource + 2 par ferme opérationnelle, puis disposition des tuiles
-const harvestOf = camp => HARVEST + FARM * activeCount(camp, "ferme");
-const storeOf = harvestOf;   // ressources gardées d'une manche à l'autre : même limite que le revenu
+// --- Revenu : 3 ressources + récolte des unités, puis disposition des tuiles
+// Récolte d'une unité : rien sur un territoire désolé ni sur un bâtiment, sauf une ferme opérationnelle de son camp
+function yieldOf(c, camp) {
+  const p = c.units[camp] ? unitType(c.units[camp]).prod || 0 : 0;
+  if (!p || c.el.classList.contains("ruin")) return 0;
+  if (c.building) return c.building === "ferme" && c.camp === camp && !burning(c) ? p + FARM_YIELD : 0;
+  return p + (isForest(c) ? FOREST_YIELD : 0);
+}
+const harvestOf = camp => HARVEST + cells.reduce((n, c) => n + yieldOf(c, camp), 0);
+const storeOf = camp => STORE + FARM_STORE * activeCount(camp, "ferme");   // ressources gardées d'une manche à l'autre
 function harvest() {
   ["blue", "red"].forEach(k => { resources[k] += harvestOf(k); });
   game.phase = "income"; game.tiles = { blue: [...game.order.blue], red: [...game.order.red] };
@@ -2217,7 +2235,7 @@ function tileBlock(camp, i) {
   const id = game.tiles[camp][i];
   if (!id) return "emplacement vide";
   if (game.down[camp].includes(id)) return "tuile retournée jusqu'à la fin de la manche";
-  if (resources[camp] + SLOTS[i] < 0) return `il faut ${plural(-SLOTS[i], "ressource")} pour l'emplacement`;
+  if (resources[camp] + slotGain(camp, i) < 0) return `il faut ${plural(-slotGain(camp, i), "ressource")} pour l'emplacement`;
   return "";
 }
 const canPlay = camp => !game.out[camp] && game.tiles[camp].some((_, i) => !tileBlock(camp, i));
@@ -2243,7 +2261,7 @@ function playTile(i) {
   const camp = game.turn;
   if (tileBlock(camp, i)) return;
   const id = game.tiles[camp][i];
-  resources[camp] += SLOTS[i];   // gain ou paiement de l'emplacement
+  resources[camp] += slotGain(camp, i);   // paiement de l'emplacement
   Object.assign(game, { played: id, slot: i, left: capOf(camp, id), done: 0 });   // nombre d'actions figé quand la tuile est jouée
   testAction = id; testCamp = camp;
   deselect(); renderHand();
@@ -2258,11 +2276,9 @@ function endTurn() {
 function settleTurn() {
   const camp = game.turn, t = game.tiles[camp], slot = game.slot, id = t[slot], from = tileRects(camp);
   const ghost = slot === 0 ? tileEl(camp, id)?.cloneNode(true) : null;
-  if (slot === 0) {   // emplacement +2 : la tuile se retourne et échange sa place avec la première tuile visible à sa droite
-    game.down[camp].push(id);
-    const j = t.findIndex(x => !game.down[camp].includes(x));
-    if (j > 0) [t[0], t[j]] = [t[j], t[0]];
-  } else { t.splice(slot, 1); t.push(id); }   // sinon : les tuiles de droite glissent vers la gauche et la tuile jouée passe derrière la dernière
+  t.splice(slot, 1);   // les tuiles de droite glissent d'un cran vers la gauche
+  if (slot === 0) { game.down[camp].push(id); t.push(id); }   // emplacement gratuit : la tuile se retourne et part tout à droite
+  else t.splice(t.length - game.down[camp].length, 0, id);   // sinon : elle passe derrière la dernière tuile visible, avant les tuiles retournées
   Object.assign(game, { played: null, left: 0, done: 0 }); testAction = null; testTarget = testSource = null;
   settling = { timer: 0, done: () => nextTurn(camp) };
   deselect(); renderHand();
@@ -2293,7 +2309,7 @@ function animateSettle(id, from, ghost) {
   document.querySelectorAll(`#hand .pside.${game.turn} .tile`).forEach(el => {
     const a = from[el.dataset.id], b = el.getBoundingClientRect(), dx = a && Math.abs(a.left - b.left) >= 2 ? a.left - b.left : 0;
     if (el.dataset.id !== id) { if (dx) el.animate([{ transform: `translateX(${dx}px)` }, { transform: "none" }], shift); return; }
-    if (ghost) {   // emplacement +2 : la face visible se referme, le dos apparaît, puis la tuile rejoint sa nouvelle place
+    if (ghost) {   // emplacement gratuit : la face visible se referme, le dos apparaît, puis la tuile rejoint sa nouvelle place
       el.classList.add("landing");
       el.animate([{ transform: `translateX(${dx}px) scaleX(0)`, offset: 0 }, { transform: `translateX(${dx}px) scaleX(0)`, offset: .2 }, { transform: `translate(${dx}px, ${dx ? -30 : 0}px) scaleX(1)`, offset: .4, easing: ease },
         { transform: `translateY(${dx ? -30 : 0}px)`, offset: .82 }, { transform: "none", offset: 1 }], { duration: 1500 });
@@ -2387,16 +2403,16 @@ function fillSlots(row, camp, idle, before) {
   row.classList.toggle("placing", place);
   SLOTS.forEach((g, i) => {
     const slot = document.createElement("div"); slot.className = "pslot"; slot.dataset.i = i;
-    slot.innerHTML = `<span class="lab">${slotLabel(i)}</span><div class="hole"></div>`;
-    const id = tiles[i];
+    const id = tiles[i], n = i && game.phase === "actions" && game.down[camp].length, cost = n ? slotGain(camp, i) : g;   // coût réel, tuiles retournées comprises
+    slot.innerHTML = `<span class="lab"${cost === g ? "" : ` title="${plural(-g, "ressource")}, plus ${n} pour ${n > 1 ? "les tuiles retournées" : "la tuile retournée"}"`}>${slotLabel(i, cost)}</span><div class="hole"></div>`;
     if (id) {
       const a = actionDef(id), b = document.createElement("button"), why = act && game.slot !== i ? tileBlock(camp, i) : act && !game.played ? tileBlock(camp, i) : "";
       b.type = "button"; b.dataset.id = id;
       const played = act && game.played && game.slot === i, down = game.down[camp].includes(id);
       b.className = "tile" + (played ? " played" : "") + (down ? " down" : act && !played && why ? " off" : "") + (place && pickedTile[camp] === i ? " picked" : "") + (act && game.played && !played ? " rest" : "");
-      b.innerHTML = tileHtml(a);
-      b.title = down ? `${a.label} : tuile retournée jusqu'à la fin de la manche` : `${a.label} : 1 ressource par action` + (why ? ` — impossible : ${why}` : "");
-      b.setAttribute("aria-label", b.title + `. Emplacement ${i + 1} : ${g ? signed(g) + " ressources" : "ni gain ni coût"}`);
+      b.innerHTML = tileHtml(a) + (down ? tileBack() : "");
+      b.title = down ? `${a.label} : tuile retournée jusqu'à la fin de la manche, 1 ressource de plus sur chaque emplacement payant` : `${a.label} : 1 ressource par action` + (why ? ` — impossible : ${why}` : "");
+      b.setAttribute("aria-label", b.title + `. Emplacement ${i + 1} : ${cost ? signed(cost) + " ressource" + (cost < -1 ? "s" : "") : "gratuit"}`);
       if (place) b.addEventListener("pointerdown", e => startTileDrag(e, b, i, camp));
       b.addEventListener("click", e => {
         e.stopPropagation();
@@ -2418,7 +2434,7 @@ function slideFrom(el, from, ms = 450) {
 
 // ===== Fin de partie =====
 // Victoire immédiate : capture du château ou d'un palais adverse (siège gagné).
-// En fin de manche : 3 palais opérationnels, puis 20 PV (le plus de PV gagne, puis le plus de territoires, puis le plus de ressources en stock, puis la Faveur).
+// En fin de manche : 2 palais opérationnels, puis 20 PV (le plus de PV gagne, puis le plus de territoires, puis le plus de ressources en stock, puis la Faveur).
 function territories() { const n = { blue: 0, red: 0 }; cells.forEach(c => { const k = controller(c); if (k) n[k]++; }); return n; }
 // Contrôle d'une case : unité et/ou bâtiment d'une même couleur ; les deux couleurs, ou case vide = personne
 function controller(c) {
@@ -2453,7 +2469,7 @@ function declareWinner(camp, reason) {
 
 // ===== Batailles (fin d'un tour de Déplacement) =====
 // Deux unités adverses sur un territoire, ou une unité adverse seule sur un château ou un palais (siège).
-// Force = unité sur place (recrue 1, fantassin 2, cavalier 3, archer 1, catapulte 1) + 1 par archer à 2 territoires au plus et hors bataille + défense du château ou palais (3) + mercenaires misés.
+// Force = unité sur place (recrue 1, fantassin 2, cavalier 3, archer 1, catapulte 1) + 1 par archer à 3 territoires au plus et hors bataille + défense du château ou palais (2) + mercenaires misés.
 // Bataille en forêt : aucun soutien d'archer à distance ; un archer sur place garde sa force de 1. La plus grande force gagne : l'unité adverse et son éventuel bâtiment sont détruits (+1 PV pour le bâtiment seulement). Égalité : les unités sur place sont détruites, et le bâtiment aussi (+1 PV pour l'attaquant), sauf château et palais.
 const isBattle = c => !!(c.units.blue && c.units.red) || (isCastle(c.building) && !!c.units[other(c.camp)] && !c.units[c.camp]);
 const contested = () => cells.filter(isBattle);
@@ -2565,8 +2581,8 @@ function endRound() {
   if (side && gain) { pv[side] += gain; rep.bless = { camp: side, pv: gain }; }
   game.report = rep; game.phase = "end"; renderResources(); renderBattle(); renderHint();
   const full = ["blue", "red"].filter(k => activeCount(k, "palais") >= PALACES_TO_WIN);
-  if (full.length === 1) { declareWinner(full[0], `Victoire par palais : le joueur ${campName(full[0])} a 3 palais opérationnels en fin de manche.`); return; }
-  if (full.length === 2) { rankWinner("Victoire par palais : les deux joueurs ont 3 palais opérationnels en fin de manche."); return; }
+  if (full.length === 1) { declareWinner(full[0], `Victoire par palais : le joueur ${campName(full[0])} a ${PALACES_TO_WIN} palais opérationnels en fin de manche.`); return; }
+  if (full.length === 2) { rankWinner(`Victoire par palais : les deux joueurs ont ${PALACES_TO_WIN} palais opérationnels en fin de manche.`); return; }
   if (pv.blue >= WIN_PV || pv.red >= WIN_PV) { rankWinner(`Victoire par PV : objectif de ${WIN_PV} PV atteint en fin de manche.`); return; }
   deselect(); renderHand(); showRoundEnd();
 }
@@ -2588,7 +2604,7 @@ function showRoundEnd() {
 // ===== Bot =====
 // Le bot raisonne sur une copie simplifiée de la partie (tableaux indexés comme cells), sans toucher à l'écran. À chaque tour, il essaie ses tuiles
 // et leurs enchaînements d'actions, note chaque résultat (value), puis tient compte de la meilleure réponse adverse pour les plus prometteurs.
-// Il lit les règles dans les mêmes constantes que le jeu (UNIT_TYPES, SLOTS, FARM…). Il ne connaît ni les mises, ni le rangement, ni les mercenaires
+// Il lit les règles dans les mêmes constantes que le jeu (UNIT_TYPES, SLOTS, STORE…). Il ne connaît ni les mises, ni le rangement, ni les mercenaires
 // de l'adversaire : pour ces derniers, il compte ceux qu'il a vus passer depuis le dernier paiement (game.seen).
 const BOT = (() => {
   const NB = [], DI = [], unit = Object.fromEntries(UNIT_TYPES.map(u => [u.id, u]));
@@ -2598,7 +2614,7 @@ const BOT = (() => {
   const BLDS = ["ferme", "village", "tour", "caserne", "temple"];
   const AR = unit.archer.soutien.range, CR = unit.catapulte.soutien.range, WIN = 1000;
   // Poids de l'évaluation, réglés en faisant jouer le bot contre lui-même
-  const W = { pv: 10.62, ferme: 22.74, village: 3.26, tour: 7.41, caserne: 2.72, temple: 7.49, lot: 15.5, palais: 23.86, recrue: 4.76, fantassin: 14.52, cavalier: 14.94, archer: 10.98, catapulte: 4.48, res: 0.98, res2: 0.23, merc: 1.46, bless: 8.48, step: 1.34, adv: 28.95, danger: 59.49, guard: 0.28, tile: 3.1, look: 1 };
+  const W = { look: 1, pv: 11.61, ferme: 2.98, village: 1.79, tour: 29.77, caserne: 3.28, temple: 18.04, lot: 4.94, palais: 42.01, recrue: 12.11, fantassin: 23.94, cavalier: 30.09, archer: 16.07, catapulte: 11.96, res: 8.32, res2: 0.23, merc: 0.49, bless: 5.46, step: 12.71, adv: 63.38, danger: 15.52, guard: 0.1, tile: 1.3, inc: 10.88, sup: 2.52, f1c: 15.01, f1a: 5.95, f1k: 34.68 };
   function setup(coords) {   // coords : [q, r] de chaque territoire
     if (NB.length) return;
     const d = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[0] + a[1] - b[0] - b[1])) / 2;
@@ -2632,7 +2648,19 @@ const BOT = (() => {
     return s;
   }
   const bless = n => n >= 7 ? 3 : n >= 5 ? 2 : n >= 2 ? 1 : 0;
-  const income = (s, k) => HARVEST + FARM * (count(s, k).a.ferme || 0);
+  // Coût d'un emplacement, récolte et stock : mêmes règles que slotGain, yieldOf et storeOf
+  const slotGainOf = (s, k, i) => SLOTS[i] - (i ? s.down[k].length : 0);
+  function harvest(s, k) {
+    const cat = catas(s, opp(k)); let h = 0;
+    for (let i = 0; i < s.b.length; i++) {
+      const p = s.u[k][i] ? unit[s.u[k][i]].prod || 0 : 0, b = s.b[i];
+      if (!p || s.ruin[i] || (b && (b !== "ferme" || s.o[i] !== k || burnt(s, i, cat)))) continue;
+      h += p + (b ? FARM_YIELD : s.ter[i] === 1 ? FOREST_YIELD : 0);
+    }
+    return h;
+  }
+  const income = (s, k) => HARVEST + harvest(s, k);
+  const store = (s, k) => STORE + FARM_STORE * (count(s, k).a.ferme || 0);
 
   // Note d'un camp : PV, bâtiments, unités, ressources, piste, menaces sur les châteaux
   function side(s, k, w, T) {
@@ -2641,23 +2669,32 @@ const BOT = (() => {
     v += w.ferme * (a.ferme || 0) * T + (w.village * root(a.village) + w.tour * root(a.tour) + w.caserne * root(a.caserne) + w.temple * root(a.temple)) * (.3 + T) + 1.5 * BLDS.reduce((x, b) => x + (n[b] || 0), 0);
     const pal = n.palais || 0, pa = a.palais || 0, L = pal + 1;
     if (L <= STOCK) { const q = BLDS.filter(b => (n[b] || 0) >= L).length / 5; v += w.lot * q * q * (1 + pal * .5); }
-    v += w.palais * pa * pa * .5 + (pa >= PALACES_TO_WIN ? 60 : 0);
+    v += w.palais * pa * pa * .5 + (pa >= PALACES_TO_WIN ? 60 : 0) + w.inc * harvest(s, k) * T;
     const track = s.track * (k === "blue" ? 1 : -1);
     if (track > 0) v += w.bless * bless(track) * (.35 + T) + w.step * track;
     v += w.res * Math.min(s.res[k], 6) + w.res2 * Math.max(0, s.res[k] - 6) + w.merc * Math.min(s.mercs[k], 5) + .5 * Math.max(0, s.mercs[k] - 5);
-    s.tiles[k].forEach((id, i) => { if (!s.down[k].includes(id) && !s.out[k]) v += w.tile * (4 + SLOTS[i]) * .4; });
-    // Unités : valeur propre, avancée vers un château ou un palais adverse, garnison de ses bâtiments
-    const goal = [], own = [];
-    for (let i = 0; i < s.b.length; i++) if (castle(s.b[i])) (s.o[i] === k ? own : goal).push(i);
-    const siege = goal.map(() => 0);
-    for (let i = 0; i < s.b.length; i++) {
-      const t = s.u[k][i]; if (!t) continue;
+    s.tiles[k].forEach((id, i) => { if (!s.down[k].includes(id) && !s.out[k]) v += w.tile * (4 + slotGainOf(s, k, i)) * .4; });
+    // Unités : valeur propre, première de chaque type évolué, avancée vers un château ou un palais adverse, garnison de ses bâtiments, archers à portée d'aider
+    const goal = [], N = s.b.length, mine = s.u[k], foes = s.u[e];
+    for (let i = 0; i < N; i++) if (castle(s.b[i]) && s.o[i] !== k) goal.push(i);
+    const siege = goal.map(() => 0), melee = goal.map(() => -1), seen = {};
+    for (let i = 0; i < N; i++) {
+      const t = mine[i]; if (!t) continue;
+      const u = unit[t], f = u.force, mv = u.move || 1, sup = t === "archer" ? u.soutien.force : 0;
       v += w[t];
       if (s.b[i] && s.o[i] === k) v += castle(s.b[i]) ? w.guard * 2 : w.guard;
-      let best = 99; goal.forEach((g, x) => { const d = DI[i][g]; if (d < best) best = d; const mv = unit[t].move || 1; if (d <= 1 + mv) siege[x] += unit[t].force; });
-      if (best < 99) v += w.adv * unit[t].force / (2 + best);
+      let best = 99;
+      goal.forEach((g, x) => { const d = DI[i][g]; if (d < best) best = d; if (d <= 1 + mv) { melee[x] = Math.max(melee[x], f); siege[x] += .3 * f; } if (sup && d <= AR) siege[x] += sup; });
+      if (!seen[t]) { seen[t] = true; v += t === "cavalier" ? w.f1c : t === "archer" ? w.f1a : t === "catapulte" ? w.f1k : 0; }
+      if (best < 99) v += w.adv * (f + sup * .5) / (2 + best);
+      if (sup) { let c = 0; for (let j = 0; j < N && c < 6; j++) if (j !== i && s.ter[j] !== 1 && DI[i][j] <= AR && (s.b[j] || mine[j] || foes[j])) c++; v += w.sup * sup * c * .5; }
     }
-    goal.forEach((g, x) => { if (siege[x]) { const def = CASTLE_DEF + (s.u[e][g] ? unit[s.u[e][g]].force : 0) + s.mercs[e] * .5; v += w.danger * Math.min(1.6, (siege[x] + s.mercs[k] * .7) / def); } });
+    goal.forEach((g, x) => {
+      if (melee[x] < 0) return;
+      let def = CASTLE_DEF + (foes[g] ? unit[foes[g]].force : 0) + s.mercs[e] * .5;
+      for (let j = 0; j < N; j++) if (j !== g && foes[j] === "archer" && DI[g][j] <= AR) def += unit.archer.soutien.force;
+      v += w.danger * Math.min(1.6, (siege[x] + .7 * melee[x] + s.mercs[k] * .7) / def);
+    });
     return v;
   }
   function value(s, me, w = W) {
@@ -2727,12 +2764,11 @@ const BOT = (() => {
   }
   // Rangement de la tuile jouée, comme settleTurn
   function stow(s, k, slot) {
-    const t = s.tiles[k], id = t[slot];
-    if (slot === 0) { s.down[k].push(id); const j = t.findIndex(x => !s.down[k].includes(x)); if (j > 0) [t[0], t[j]] = [t[j], t[0]]; }
-    else { t.splice(slot, 1); t.push(id); }
+    const t = s.tiles[k], id = t.splice(slot, 1)[0];
+    if (slot === 0) { s.down[k].push(id); t.push(id); } else t.splice(t.length - s.down[k].length, 0, id);
     return s;
   }
-  const playable = (s, k, i) => !s.out[k] && !s.down[k].includes(s.tiles[k][i]) && s.res[k] + SLOTS[i] >= 0;
+  const playable = (s, k, i) => !s.out[k] && !s.down[k].includes(s.tiles[k][i]) && s.res[k] + slotGainOf(s, k, i) >= 0;
   // Meilleurs enchaînements pour une tuile déjà payée : on garde à chaque étape les `wide` états les mieux notés
   function chains(s, k, id, left, w, wide) {
     const fin = (st, path) => { const r = id === "deplacement" ? settle(st, k, w) : { v: value(st, k, w), outs: [{ s: st, p: 1 }] }; return { path, st, v: r.v, outs: r.outs }; };
@@ -2751,7 +2787,7 @@ const BOT = (() => {
     const list = [], c = count(s, k).a;
     s.tiles[k].forEach((id, i) => {
       if (!playable(s, k, i)) return;
-      const t = copy(s); t.res[k] += SLOTS[i];
+      const t = copy(s); t.res[k] += slotGainOf(s, k, i);
       const cap = 1 + (TILE_BLD[id] ? c[TILE_BLD[id]] || 0 : 0);
       chains(t, k, id, cap, w, wide).forEach(p => {
         if (!p.path.length && !idle && i > 0) return;   // tour à vide
@@ -2764,7 +2800,7 @@ const BOT = (() => {
   // Fin de manche vue par un camp qui sort : mercenaires payés, surplus perdu
   function outState(s, k) {
     const t = copy(s), keep = Math.min(t.mercs[k], t.res[k]);
-    t.out[k] = true; t.mercs[k] = keep; t.res[k] = Math.min(t.res[k] - keep, income(t, k));
+    t.out[k] = true; t.mercs[k] = keep; t.res[k] = Math.min(t.res[k] - keep, store(t, k));
     return t;
   }
   // Tour complet : { slot, id, acts } ou null pour sortir de la manche
@@ -2803,12 +2839,12 @@ const BOT = (() => {
   function keep(s, k, w = W) {
     let best = null;
     for (let n = 0; n <= Math.min(s.mercs[k], s.res[k]); n++) {
-      const t = copy(s); t.mercs[k] = n; t.res[k] = Math.min(t.res[k] - n, income(t, k));
+      const t = copy(s); t.mercs[k] = n; t.res[k] = Math.min(t.res[k] - n, store(t, k));
       const v = value(t, k, w); if (!best || v > best.v) best = { v, n };
     }
     return best.n;
   }
-  return { setup, plan, resume, order, bid, bidFor, keep, value, stow, fight, fights, acts, copy, income, count, bless, playable, W, TILE_BLD };
+  return { setup, harvest, store, force, plan, resume, order, bid, bidFor, keep, value, stow, fight, fights, acts, copy, income, count, bless, playable, W, TILE_BLD };
 })();
 
 // --- Le bot dans la partie : une horloge regarde si c'est à lui, et joue avec les mêmes fonctions que le joueur, une étape à la fois
@@ -2881,8 +2917,8 @@ function botTick() {
     if (!game.played) {
       const p = BOT.plan(botState(), k);
       if (p) {
-        botPlan = p.acts.slice(); playTile(p.slot);
-        const g = SLOTS[p.slot], a = actionDef(p.id);
+        const g = slotGain(k, p.slot); botPlan = p.acts.slice(); playTile(p.slot);
+        const a = actionDef(p.id);
         showBotStep(a.src, `Il joue la tuile ${a.label}` + (g > 0 ? ` et gagne ${plural(g, "ressource")}` : g < 0 ? ` et paie ${plural(-g, "ressource")}` : "") + (p.acts.length ? "." : ", sans faire d'action."));
       } else { botPlan = null; showBotStep(PASS_ICON, "Il sort de la manche : il ne jouera plus de tuile avant la prochaine.", [], () => { if (botTurn() && !game.played) passRound(); }); }
     } else {
@@ -2925,7 +2961,7 @@ function keepSeat(code, seat) {   // place gardée dans le navigateur : la parti
 }
 const onlineLink = code => location.origin + location.pathname + "#partie=" + code;
 const cleanCode = t => t.toUpperCase().replace(/[^A-Z0-9]/g, "");
-const NET_ERR = { introuvable: "Aucune partie ne porte ce code.", complete: "Cette partie a déjà ses deux joueurs.", limite: "Trop de parties créées aujourd'hui : réessayez demain." };
+const NET_ERR = { ancienne: "Cette partie a été commencée avec les anciennes règles (plateau de 61 territoires) : elle ne peut plus être reprise. Créez-en une nouvelle.", introuvable: "Aucune partie ne porte ce code.", complete: "Cette partie a déjà ses deux joueurs.", limite: "Trop de parties créées aujourd'hui : réessayez demain." };
 const netError = e => NET_ERR[e?.message] || "Le serveur ne répond pas. Vérifiez la connexion, puis réessayez.";
 
 function onlineDlg(html) {
@@ -2975,6 +3011,7 @@ async function enterOnline(code) {
   let seat = onlineSeats()[code];
   if (!seat) { const r = await UK_BACKEND.join(code); seat = { token: r.token, me: r.camp }; keepSeat(code, seat); }
   const g = await UK_BACKEND.get(code, seat.token, 0);
+  if (g.state && g.state.cells.length !== cells.length) throw new Error("ancienne");
   if (mode !== "jeu") setMode("jeu");
   closeMapPick(); onlineDlg(); leaveOnline(); savedGame = null; game.bot = null; clearBotStep(); clearRuins();
   startOnline({ code, token: seat.token, me: seat.me, v: 0, owner: null, joined: g.joined });
@@ -3047,6 +3084,7 @@ function onlineTick() {
   if (mode === "jeu" && !moving && !settling) {
     if (o.inbox && !dragging) {
       const g = o.inbox, { mv, ...s } = g.state; o.inbox = null;
+      if (s.cells.length !== cells.length) { leaveOnline(); waitGame(); onlineMenu("", NET_ERR.ancienne); return; }   // l'adversaire a encore l'ancienne version ouverte
       applyOnline({ s, mv });
       Object.assign(o, { v: g.v, last: snapState(), owner: onlineOwner(), sig: onlineSig() });
       renderNet(); return;
@@ -3270,7 +3308,19 @@ function loadSavedMaps() { try { return JSON.parse(localStorage.getItem(SAVED_MA
 function storeSavedMaps(list) { try { localStorage.setItem(SAVED_MAPS_KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
 const snapshotBoard = () => cells.map(c => ({ q: c.q, r: c.r, t: terrainOf(c), b: c.building, camp: c.camp,
   u: { blue: c.units.blue, red: c.units.red }}));
+// Carte faite pour un plateau plus grand : les territoires en trop sont retirés ; un château qui s'y trouvait revient à sa place de départ, avec ses 3 fantassins
+function fitSnap(snap) {
+  if (snap.every(x => cellAt(x.q, x.r))) return snap;
+  const out = snap.filter(x => cellAt(x.q, x.r)).map(x => ({ ...x, u: { blue: false, red: false, ...x.u } }));
+  presetSnap(BOARD_MAPS[0]).filter(x => x.b === "chateau").forEach(k => {
+    if (out.some(x => x.b === "chateau" && x.camp === k.camp) || !snap.some(x => x.b === "chateau" && x.camp === k.camp)) return;
+    const i = out.findIndex(x => x.q === k.q && x.r === k.r); if (i < 0) out.push(k); else out[i] = k;
+    out.forEach(x => { if (hexDist(cellAt(x.q, x.r), cellAt(k.q, k.r)) === 1 && x.t !== "lake" && !x.b && !x.u.blue && !x.u.red) x.u[k.camp] = "fantassin"; });
+  });
+  return out;
+}
 function restoreBoard(snap) {
+  snap = fitSnap(snap);
   const byKey = new Map(snap.map(x => [`${x.q},${x.r}`, x]));
   cells.forEach(c => {
     const x = byKey.get(`${c.q},${c.r}`) || { t: "plain", b: null, camp: "blue", u: { blue: false, red: false } };
